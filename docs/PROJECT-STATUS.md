@@ -1,42 +1,48 @@
 # ADUVerified — Project Status
 
-> Living snapshot of where the project stands. Source-of-truth for decisions/rationale is the
-> plan file: `C:\Users\ckrue\.claude\plans\i-want-to-upload-nifty-spark.md`. Last updated: 2026-05-29.
+> Living snapshot of where the project stands. Last updated: 2026-12-21.
 
 ## What this is (one paragraph)
-ADUVerified.com — a lead-generation directory matching U.S. homeowners with **verified ADU / tiny-home / pre-fab builders** who know their city's **pre-approved ADU plan program**. Free for homeowners; builders pay per matched lead. **MVP-first**: ship a lean lead-capture site, validate demand via free organic traffic (Reddit/FB/BiggerPockets), broker leads to builders manually, then build the full directory only for the state that proves out. Niche + methodology come from the "Frey" YouTube transcript (`docs/transcript-frey-2026.md`).
+ADUVerified.com — a lead-generation directory matching U.S. homeowners with **ADU / tiny-home / pre-fab builders** who know their city's **pre-approved ADU plan program**. Free for homeowners; builders pay per matched lead. The live site is a Next.js App Router app covering six states, seven city cost guides, an LA Standard Plan guide, and a free cost calculator. Niche + methodology come from the "Frey" YouTube transcript (`docs/transcript-frey-2026.md`).
 
 ## Tech stack
-Next.js 16 (App Router) + Tailwind v4 + TypeScript · Supabase (Postgres) · Resend (email) · Replit Deployments (hosting, user preference) · Gemini Flash (image vision, later) · gosom/omkarcloud + Crawl4AI (builder scraping, later) · Plausible (analytics). Project root: `c:\dev\Online-Directory`.
+Next.js 16 (App Router) + Tailwind v4 + TypeScript · Supabase (Postgres) · Resend (email) · **Vercel** (hosting; auto-deploys from `main`) · **Google Analytics 4** (`G-7625D5RHTD`) · GitHub repo: `ckruegs71-ctrl/aduverified`. Production domain: [https://aduverified.com](https://aduverified.com).
 
 ## Design direction
-Editorial / Craftsman: **Fraunces** (display serif) + **Geist** (body) + **JetBrains Mono** (accents); warm paper background, sage + terracotta accents, section numbering. (User reviewed 3 mockups in `design-explorations/`; chose to keep editorial but liked the warmer "Direction 02" — not ported. Tokens/classes live in `src/app/globals.css`.)
+Editorial / Craftsman: **Newsreader** (display serif) + **Hanken Grotesk** (body) + **JetBrains Mono** (accents); warm paper background, sage + terracotta accents, section numbering. Homepage uses a parallax photo hero. Tokens/classes live in `src/app/globals.css`.
 
-## DONE (built + build-verified)
+## DONE (built + in production)
+- **Vercel hosting** auto-deploying from `main` to ADUVerified.com (and `*.vercel.app` preview URLs).
 - **MVP landing page** (`src/app/page.tsx`): Hero, TrustBar, HowItWorks, WhyUs, StateBlocks, LeadForm, FAQ.
-- **5-step lead form** (`src/components/LeadForm.tsx`): 22 fields incl. RESPA gate (only "I own" advances), bathrooms, lot size, permit status, optional notes, **two-checkbox consent** (required contact + optional marketing, stores `consent_text_version`), timeline buckets.
-- **`/api/leads`** (`src/app/api/leads/route.ts`): validates RESPA + TCPA + email, inserts to Supabase, fires Resend admin + autoresponder. **Currently STUBBED** — logs to console until real keys are in `.env` (see `src/lib/supabase.ts`, `src/lib/resend.ts` — TODO swap points marked).
-- **Supabase migration** `supabase/migrations/0001_initial_leads.sql` (leads table, full Compete Mode columns, RLS: anon insert-only).
+- **5-step lead form** (`src/components/LeadForm.tsx`): 22 fields incl. RESPA gate (only "I own" advances), bathrooms, lot size, permit status, optional notes, **two-checkbox consent** (required contact + optional marketing, stores `consent_text_version`), timeline buckets. Landing-page `utm_source` / `utm_medium` / `utm_campaign` are captured into `sessionStorage` and submitted with the lead.
+- **`/api/leads`** (`src/app/api/leads/route.ts`): validates RESPA + TCPA + email, inserts to Supabase (including UTM columns), round-robin distributes to builders, fires Resend admin + autoresponder + builder emails.
+- **Real Supabase and Resend clients** (`src/lib/supabase.ts`, `src/lib/resend.ts`) with env-var fallback: when keys are missing, both stub-log instead of throwing so local/dev builds still work.
+- **Supabase migrations**:
+  - `supabase/migrations/0001_initial_leads.sql` — `leads` table, Compete Mode columns, UTM fields, RLS (anon insert-only).
+  - `supabase/migrations/0002_builders.sql` — `builders` roster table used by round-robin distribution (`state` + `active`, ordered by `last_offered_at`).
+- **Lead distribution** (`src/lib/distributeLead.ts`): sends each lead to up to 3 active builders in the state; skips auto-distribute when fewer than 2 active builders match.
+- **Google Analytics 4** wired in `src/app/layout.tsx` via `NEXT_PUBLIC_GA_MEASUREMENT_ID` (production ID `G-7625D5RHTD`), with CSP allowances in `next.config.ts`. Non-PII conversion events (`src/lib/analytics.ts`): `lead_form_start`, `generate_lead`, `calculator_used`, `calculator_cta_click`.
 - **SEO/AIO/GEO**: `robots.ts` (AI-crawler allow-list), `sitemap.ts`, `/llms.txt` route, branded `opengraph-image.tsx`, server-rendered JSON-LD (`src/components/JsonLd.tsx`), security headers (`next.config.ts`).
-- **Content pages**: `/faq` (~30 Qs, `src/lib/faqs.ts`), `/about` (E-E-A-T), `/[state]` × 6 (CA/OR/WA/CO/TX/AZ — summary + official-source link, data in `src/lib/states.ts`).
-- **Global nav**: `src/components/SiteHeader.tsx` (logo, How it works, States dropdown, FAQ, About, Get matched) + site-wide `Footer` (both mounted in `src/app/layout.tsx`); skip-to-content link.
+- **Content pages**: `/faq` (`src/lib/faqs.ts`), `/about`, `/[state]` × 6 (CA/OR/WA/CO/TX/AZ — summary + official-source link, data in `src/lib/states.ts`).
+- **Citation / cost pages**:
+  - 7 city ADU cost guides: `/los-angeles/adu-cost`, `/san-diego/adu-cost`, `/sacramento/adu-cost`, `/portland/adu-cost`, `/seattle/adu-cost`, `/phoenix/adu-cost`, `/austin/adu-cost`
+  - LA Standard Plan Program guide: `/los-angeles/standard-plan-program`
+  - Free cost calculator: `/tools/adu-cost-calculator`
+- **Global nav**: `src/components/SiteHeader.tsx` + site-wide `Footer` (both mounted in `src/app/layout.tsx`); skip-to-content link.
 - **Legal starter pages** (DRAFT, attorney-review-required): `/privacy`, `/terms`, `/sms-terms`, `/disclosures`.
-- **seo-audit skill** installed (`.agents/skills/seo-audit`, gitignored); latest audit **97/A** across 13 pages.
-- **Google Sheet** "ADUVerified Builder Roster" created in user's Drive (6 states, ~40 seed builders, ID `1vGU3-TEUm4qZjIfKKavueaJ5L_Cr10rXeEunM5v1eJk`).
+- **In-memory IP rate limiter** on `/api/leads` (`src/lib/rateLimit.ts`).
 
-## NEXT (not yet done)
-1. **Wire Supabase + Resend for real** — create/connect Supabase project, run migration, set `.env` keys, swap the stub clients, verify a real lead saves + emails. (Form works end-to-end except persistence.)
-2. **Deploy to Replit (HTTPS)** then **re-run the seo-audit on the live URL** (drops the ~122 localhost-only "failures": HTTPS/SSL/canonical-protocol/sitemap-domain) and re-run **with** Core Web Vitals (remove `--no-cwv`).
-3. **Builder roster scrape (Track B)** — run gosom/omkarcloud + light Crawl4AI to expand the seed sheet to ~200/state (Week-1 parallel task, not started).
-4. **MVP traffic + manual brokering (Week 2 in plan)** — Reddit/FB/BiggerPockets posting; user personally qualifies + brokers leads.
-5. **Decision gate (Week 3)** — pick winning state → full directory build (Phase 4 in plan).
+## Remaining open items
+1. **Attorney review / legal page placeholders** — `/privacy`, `/terms`, `/sms-terms`, and `/disclosures` still show the draft attorney-review banner. Placeholders remain for business mailing address (CAN-SPAM), governing-law / dispute-resolution language, and the CCPA "Do Not Sell/Share" opt-out form/link. Do not invent those details.
+2. **GA4 cookie consent** — GA4 loads without a consent banner / CMP. Privacy copy currently points to Google's opt-out add-on.
+3. **Upstash Redis rate limiter** — current limiter is in-memory and resets per serverless instance. Swap to Upstash/Redis for durable multi-instance limits on Vercel.
+4. **Builder roster onboarding** — `builders` table exists; production matching still depends on adding/activating real builders per state (min 2 active builders before auto-distribute).
+5. **Open Dependabot PRs** — dependency updates waiting on review/merge: [#5](https://github.com/ckruegs71-ctrl/aduverified/pull/5) nanoid, [#6](https://github.com/ckruegs71-ctrl/aduverified/pull/6) postcss/next, [#7](https://github.com/ckruegs71-ctrl/aduverified/pull/7) browserslist, [#8](https://github.com/ckruegs71-ctrl/aduverified/pull/8) baseline-browser-mapping, [#9](https://github.com/ckruegs71-ctrl/aduverified/pull/9) sharp/next, [#10](https://github.com/ckruegs71-ctrl/aduverified/pull/10) js-yaml.
 
-## Open items / caveats
-- **Attorney review** required for legal pages + consent language before launch.
-- **Official state URLs** in `src/lib/states.ts` use stable landing pages — verify exact deep links before launch.
-- **Pre-launch compliance**: 10DLC/Twilio SMS registration, CCPA "Do Not Sell/Share" tooling, CAN-SPAM email footer (documented in plan, not built).
-- Accounts: domain ✅ purchased, Anthropic/Stripe/Supabase/Replit/Gemini ✅ user has; **Resend** ⛔ needs setup before lead emails work.
-- Pricing/distribution: tiered per-state (CA/OR/WA compete, CO/TX hybrid, AZ exclusive); shared $99–149/builder, exclusive $299–499. Compete Mode (lead → 3 builders, pay-on-accept) is schema-ready, UI in Phase 4.
+## Other caveats
+- Official state/city source URLs were re-verified on 2026-12-21; agencies still reorganize pages, so re-check periodically.
+- Pre-launch compliance still outstanding: 10DLC/Twilio SMS registration, CCPA tooling, CAN-SPAM email footer.
+- Public matching promise is **up to three** builders (and at least two when auto-distributing). Arizona copy now matches that site-wide claim.
 
 ## Dev
-`npm run dev` (localhost:3000) · `npm run build` · seomator audit: `seomator audit <url> --crawl -m 20 --no-cwv --format llm -o report.xml` (use live HTTPS URL + drop `--no-cwv` once deployed).
+`npm run dev` (localhost:3000) · `npm run lint` · `npm run type-check` · `npm run build`

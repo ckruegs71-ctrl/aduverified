@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 const PAGE_PATH = "/portland/adu-cost";
-const LAST_REVIEWED = "2026-06-14";
+const LAST_REVIEWED = "2026-12-21";
 
 export const metadata: Metadata = {
   title: "How Much Does an ADU Cost in Portland? (2026 Guide)",
@@ -59,7 +59,7 @@ const FAQS: { q: string; a: string }[] = [
 const SOURCES: { label: string; url: string; note: string }[] = [
   {
     label: "Portland Bureau of Development Services — ADU permits",
-    url: "https://www.portland.gov/bds/adu",
+    url: "https://www.portland.gov/ppd/residential-permitting/home-projects/accessory-dwelling-units",
     note: "Official Portland ADU permitting information.",
   },
   {

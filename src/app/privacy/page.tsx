@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage, LegalH2 } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
@@ -87,7 +88,7 @@ export default function PrivacyPage() {
           ad-personalization or retargeting. California residents can request
           we exclude their data — see the &ldquo;Do Not Sell or Share My
           Personal Information&rdquo; section on our{" "}
-          <a href="/disclosures" className="underline">Disclosures page</a>.
+          <Link href="/disclosures" className="underline">Disclosures page</Link>.
         </li>
       </ul>
 
@@ -261,7 +262,7 @@ export default function PrivacyPage() {
           <strong>unsubscribe</strong> in any marketing email. We process
           opt-out requests within 10 business days and will honor them for at
           least 30 days as required by CAN-SPAM. See our{" "}
-          <a href="/sms-terms" className="text-sage-600 underline">SMS Terms</a>{" "}
+          <Link href="/sms-terms" className="text-sage-600 underline">SMS Terms</Link>{" "}
           for SMS-specific details.
         </li>
         <li>

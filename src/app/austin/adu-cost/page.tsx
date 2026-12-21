@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 const PAGE_PATH = "/austin/adu-cost";
-const LAST_REVIEWED = "2026-06-14";
+const LAST_REVIEWED = "2026-12-21";
 
 export const metadata: Metadata = {
   title: "How Much Does an ADU Cost in Austin? (2026 Guide)",
@@ -59,12 +59,12 @@ const FAQS: { q: string; a: string }[] = [
 const SOURCES: { label: string; url: string; note: string }[] = [
   {
     label: "City of Austin — Accessory Dwelling Units",
-    url: "https://www.austintexas.gov/department/accessory-dwelling-units",
+    url: "https://www.austintexas.gov/development-services/additional-dwelling-units",
     note: "Official Austin ADU permitting information.",
   },
   {
-    label: "City of Austin — HOME Initiative",
-    url: "https://www.austintexas.gov/department/home",
+    label: "City of Austin — HOME Amendments",
+    url: "https://www.austintexas.gov/development-services/home-amendments",
     note: "Austin's zoning reform that streamlined ADU permits.",
   },
   {

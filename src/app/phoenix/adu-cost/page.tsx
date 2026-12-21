@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 const PAGE_PATH = "/phoenix/adu-cost";
-const LAST_REVIEWED = "2026-06-14";
+const LAST_REVIEWED = "2026-12-21";
 
 export const metadata: Metadata = {
   title: "How Much Does a Casita / ADU Cost in Phoenix? (2026 Guide)",
@@ -59,7 +59,7 @@ const FAQS: { q: string; a: string }[] = [
 const SOURCES: { label: string; url: string; note: string }[] = [
   {
     label: "City of Phoenix — Accessory Dwelling Units",
-    url: "https://www.phoenix.gov/pdd/development-applications/accessory-dwelling-units",
+    url: "https://www.phoenix.gov/administration/departments/pdd/residential-building/accessory-dwelling-units.html",
     note: "Official Phoenix ADU permitting information.",
   },
   {
@@ -175,7 +175,7 @@ export default function PhoenixAduCostPage() {
           <li>· <strong className="text-ink">Owner-occupancy requirements</strong> (you don&apos;t have to live on-site)</li>
           <li>· <strong className="text-ink">Off-street parking mandates</strong> (no required ADU parking space)</li>
           <li>· <strong className="text-ink">Aesthetic conditions</strong> (matching main-house style, etc.)</li>
-          <li>· <strong className="text-ink">Minimum lot sizes</strong> above what's required for the primary dwelling</li>
+          <li>· <strong className="text-ink">Minimum lot sizes</strong> above what&apos;s required for the primary dwelling</li>
         </ul>
         <p className="text-base text-ink-soft leading-relaxed max-w-prose">
           The practical effect: ADU permits in Phoenix are simpler and more predictable in 2026 than ever before. If

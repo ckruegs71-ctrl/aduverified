@@ -14,6 +14,7 @@ import { serverSupabase } from "@/lib/supabase";
 import { sendLeadAutoresponder, sendLeadNotification } from "@/lib/resend";
 import { distributeLeadToBuilders } from "@/lib/distributeLead";
 import { rateLimit } from "@/lib/rateLimit";
+import { sanitizeUtmValue } from "@/lib/utm";
 
 export const runtime = "nodejs";
 
@@ -43,6 +44,9 @@ interface LeadPayload {
   consent_contact?: boolean;
   consent_marketing?: boolean;
   source_referrer?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
   // Honeypot — non-empty value means a bot filled the hidden field. We silently drop.
   website?: string;
 }
@@ -229,6 +233,9 @@ export async function POST(request: Request) {
     consent_marketing: Boolean(body.consent_marketing),
     consent_text_version: CONSENT_TEXT_VERSION,
     source_referrer: body.source_referrer ?? null,
+    utm_source: sanitizeUtmValue(body.utm_source),
+    utm_medium: sanitizeUtmValue(body.utm_medium),
+    utm_campaign: sanitizeUtmValue(body.utm_campaign),
     ip_address: ipAddress,
     user_agent: userAgent,
     referrer_url: referrerUrl,
@@ -276,6 +283,9 @@ export async function POST(request: Request) {
     project_notes: row.project_notes,
     consent_marketing: row.consent_marketing,
     source_referrer: row.source_referrer,
+    utm_source: row.utm_source,
+    utm_medium: row.utm_medium,
+    utm_campaign: row.utm_campaign,
     consent_text_version: row.consent_text_version,
     ip_address: row.ip_address,
     referrer_url: row.referrer_url,

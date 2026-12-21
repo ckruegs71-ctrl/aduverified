@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Hero } from "@/components/Hero";
 import { TrustBar } from "@/components/TrustBar";
 import { HowItWorks } from "@/components/HowItWorks";
@@ -41,7 +42,9 @@ export default function Home() {
         </a>
       </ParallaxBand>
 
-      <LeadForm />
+      <Suspense fallback={null}>
+        <LeadForm />
+      </Suspense>
       <FAQ />
 
       {/* Closing photo band */}

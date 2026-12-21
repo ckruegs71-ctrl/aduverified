@@ -3,6 +3,7 @@ import { Hanken_Grotesk, Newsreader, JetBrains_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { UtmCapture } from "@/components/UtmCapture";
 import "./globals.css";
 
 // Body sans — warm humanist grotesk, no Vercel/Geist fingerprint.
@@ -130,6 +131,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <UtmCapture />
         <SiteHeader />
         <div id="main-content" className="flex flex-1 flex-col">
           {children}

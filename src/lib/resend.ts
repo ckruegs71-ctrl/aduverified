@@ -37,6 +37,9 @@ export interface LeadEmailPayload {
   consent_marketing: boolean;
   source_referrer: string | null;
   // Audit / attribution
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
   consent_text_version: string | null;
   ip_address?: string | null;
   referrer_url?: string | null;
@@ -301,6 +304,9 @@ export async function sendLeadNotification(
     <h3 ${H3}>Attribution &amp; compliance</h3>
     <table ${TABLE}>
       ${row("source_referrer", "How they heard about us", lead.source_referrer)}
+      ${textRow("UTM source", lead.utm_source ?? null)}
+      ${textRow("UTM medium", lead.utm_medium ?? null)}
+      ${textRow("UTM campaign", lead.utm_campaign ?? null)}
       ${textRow("Marketing opt-in", lead.consent_marketing ? "Yes" : "No")}
       ${textRow("Consent text version", lead.consent_text_version)}
       ${textRow("IP address", lead.ip_address ?? null)}

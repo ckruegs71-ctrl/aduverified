@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 const PAGE_PATH = "/tools/adu-cost-calculator";
-const LAST_REVIEWED = "2026-06-14";
+const LAST_REVIEWED = "2026-12-21";
 
 export const metadata: Metadata = {
   title: "Free ADU Cost Calculator (2026) — CA, OR, WA, CO, TX, AZ",
@@ -57,7 +57,7 @@ const SOURCES: { label: string; url: string; note: string }[] = [
   },
   {
     label: "California HCD — 2026 ADU Handbook",
-    url: "https://www.hcd.ca.gov/community-development/accessory-dwelling-units",
+    url: "https://www.hcd.ca.gov/building-standards/adu/handbook",
     note: "Statewide fee-waiver rules (under 750 sqft) effective 2026.",
   },
   {

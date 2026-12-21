@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 const PAGE_PATH = "/seattle/adu-cost";
-const LAST_REVIEWED = "2026-06-14";
+const LAST_REVIEWED = "2026-12-21";
 
 export const metadata: Metadata = {
   title: "How Much Does a DADU Cost in Seattle? (2026 ADU Guide)",
@@ -59,7 +59,7 @@ const FAQS: { q: string; a: string }[] = [
 const SOURCES: { label: string; url: string; note: string }[] = [
   {
     label: "Seattle SDCI — ADUniverse Pre-Approved DADU Plans",
-    url: "https://www.seattle.gov/sdci/permits/common-projects/accessory-dwelling-units",
+    url: "https://www.seattle.gov/construction-and-inspections/permits/common-projects/accessory-dwelling-units",
     note: "Official ADUniverse catalog and process.",
   },
   {

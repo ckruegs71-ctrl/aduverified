@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage, LegalH2 } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
@@ -70,7 +71,7 @@ export default function TermsPage() {
       </p>
 
       <LegalH2>Contact</LegalH2>
-      <p>Questions about these Terms? See the contact details in our <a href="/privacy" className="text-sage-600 underline">Privacy Policy</a>.</p>
+      <p>Questions about these Terms? See the contact details in our <Link href="/privacy" className="text-sage-600 underline">Privacy Policy</Link>.</p>
     </LegalPage>
   );
 }
