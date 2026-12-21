@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { pagePath, trackEvent } from "@/lib/analytics";
 
 type StateCode = "CA" | "OR" | "WA" | "CO" | "TX" | "AZ";
 type BuildType = "detached" | "garage_conv" | "attached" | "jadu" | "prefab";
@@ -124,11 +125,27 @@ export function CostCalculator() {
   const [buildType, setBuildType] = useState<BuildType | "">("");
   const [sqft, setSqft] = useState<number>(800);
   const [finish, setFinish] = useState<Finish>("mid");
+  const lastCalculatorKey = useRef("");
 
   const result = useMemo(
     () => calculate(stateCode, buildType, sqft, finish),
     [stateCode, buildType, sqft, finish],
   );
+
+  // Fire once per distinct state / build type / size combination after the
+  // visitor has made a meaningful selection (state + build type).
+  useEffect(() => {
+    if (!stateCode || !buildType) return;
+    const key = `${stateCode}|${buildType}|${sqft}`;
+    if (lastCalculatorKey.current === key) return;
+    lastCalculatorKey.current = key;
+    trackEvent("calculator_used", {
+      page_path: pagePath(),
+      state: stateCode,
+      adu_type: buildType,
+      sqft,
+    });
+  }, [stateCode, buildType, sqft]);
 
   const stateInfo = STATES.find((s) => s.code === stateCode);
   const buildInfo = BUILD_TYPES.find((b) => b.id === buildType);
@@ -299,6 +316,14 @@ export function CostCalculator() {
               </p>
               <Link
                 href={`/?state=${stateInfo ? stateInfo.code.toLowerCase() : ""}#lead-form`}
+                onClick={() =>
+                  trackEvent("calculator_cta_click", {
+                    page_path: pagePath(),
+                    state: stateCode || undefined,
+                    adu_type: buildType || undefined,
+                    sqft,
+                  })
+                }
                 className="mt-4 inline-flex items-center gap-3 bg-ink text-paper px-7 py-3 text-sm font-medium tracking-wide transition hover:bg-sage-700"
               >
                 Get matched with up to 3

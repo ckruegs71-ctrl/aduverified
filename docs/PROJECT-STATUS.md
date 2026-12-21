@@ -21,7 +21,7 @@ Editorial / Craftsman: **Newsreader** (display serif) + **Hanken Grotesk** (body
   - `supabase/migrations/0001_initial_leads.sql` — `leads` table, Compete Mode columns, UTM fields, RLS (anon insert-only).
   - `supabase/migrations/0002_builders.sql` — `builders` roster table used by round-robin distribution (`state` + `active`, ordered by `last_offered_at`).
 - **Lead distribution** (`src/lib/distributeLead.ts`): sends each lead to up to 3 active builders in the state; skips auto-distribute when fewer than 2 active builders match.
-- **Google Analytics 4** wired in `src/app/layout.tsx` via `NEXT_PUBLIC_GA_MEASUREMENT_ID` (production ID `G-7625D5RHTD`), with CSP allowances in `next.config.ts`.
+- **Google Analytics 4** wired in `src/app/layout.tsx` via `NEXT_PUBLIC_GA_MEASUREMENT_ID` (production ID `G-7625D5RHTD`), with CSP allowances in `next.config.ts`. Non-PII conversion events (`src/lib/analytics.ts`): `lead_form_start`, `generate_lead`, `calculator_used`, `calculator_cta_click`.
 - **SEO/AIO/GEO**: `robots.ts` (AI-crawler allow-list), `sitemap.ts`, `/llms.txt` route, branded `opengraph-image.tsx`, server-rendered JSON-LD (`src/components/JsonLd.tsx`), security headers (`next.config.ts`).
 - **Content pages**: `/faq` (`src/lib/faqs.ts`), `/about`, `/[state]` × 6 (CA/OR/WA/CO/TX/AZ — summary + official-source link, data in `src/lib/states.ts`).
 - **Citation / cost pages**:

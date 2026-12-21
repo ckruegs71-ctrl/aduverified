@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { STATES } from "@/lib/states";
 import { captureUtmFromLocation } from "@/lib/utm";
+import { pagePath, trackEvent } from "@/lib/analytics";
 
 type FormData = {
   // Step 1
@@ -97,6 +98,7 @@ export function LeadForm() {
   // so the next step's first question is visible without the user scrolling up.
   // Skip the first render so initial page-load doesn't fight the user's scroll.
   const skipFirstScroll = useRef(true);
+  const leadFormStarted = useRef(false);
   useEffect(() => {
     if (skipFirstScroll.current) {
       skipFirstScroll.current = false;
@@ -148,6 +150,13 @@ export function LeadForm() {
       setStatus("ineligible");
       return;
     }
+    if (step === 1 && !leadFormStarted.current) {
+      leadFormStarted.current = true;
+      trackEvent("lead_form_start", {
+        page_path: pagePath(),
+        state: formData.state || undefined,
+      });
+    }
     if (step < TOTAL_STEPS) {
       setStep(step + 1);
       return;
@@ -166,6 +175,12 @@ export function LeadForm() {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error ?? `Request failed (${res.status})`);
       }
+      trackEvent("generate_lead", {
+        page_path: pagePath(),
+        state: formData.state || undefined,
+        adu_type: formData.build_type || undefined,
+        timeline: formData.timeline || undefined,
+      });
       setStatus("success");
     } catch (e: unknown) {
       setStatus("error");
