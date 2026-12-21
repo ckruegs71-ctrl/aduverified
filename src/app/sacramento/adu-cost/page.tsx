@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 const PAGE_PATH = "/sacramento/adu-cost";
-const LAST_REVIEWED = "2026-06-14";
+const LAST_REVIEWED = "2026-12-21";
 
 export const metadata: Metadata = {
   title: "How Much Does an ADU Cost in Sacramento? (2026 Guide)",
@@ -59,12 +59,12 @@ const FAQS: { q: string; a: string }[] = [
 const SOURCES: { label: string; url: string; note: string }[] = [
   {
     label: "City of Sacramento — Permit-Ready ADU Program",
-    url: "https://www.cityofsacramento.gov/community-development/planning/current-planning/accessory-dwelling-units",
+    url: "https://www.cityofsacramento.gov/community-development/planning/housing/accessory-dwelling-units",
     note: "Official permit-ready plan catalog and process.",
   },
   {
     label: "California HCD — 2026 ADU Handbook",
-    url: "https://www.hcd.ca.gov/community-development/accessory-dwelling-units",
+    url: "https://www.hcd.ca.gov/building-standards/adu/handbook",
     note: "Statewide fee-waiver rules (under 750 sqft) effective 2026.",
   },
   {

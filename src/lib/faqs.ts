@@ -150,7 +150,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       },
       {
         q: "How many builders will contact me?",
-        a: "Up to three, depending on your state and builder availability. In markets with fewer ADU specialists (like Arizona), we may match you with the single best-fit builder rather than several. You're always in control of who you respond to.",
+        a: "Up to three, depending on builder availability in your state. We send each inquiry to at least two matched builders when we have them, and never to a single builder. You're always in control of who you respond to.",
       },
       {
         q: "What if I'm just researching and not ready to build?",

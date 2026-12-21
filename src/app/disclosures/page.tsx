@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage, LegalH2 } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default function DisclosuresPage() {
         &ldquo;sharing&rdquo; of their personal information. Because we share your
         inquiry details with matched builders, this opt-out applies to you. To
         opt out, use the contact details in our{" "}
-        <a href="/privacy" className="text-sage-600 underline">Privacy Policy</a>{" "}
+        <Link href="/privacy" className="text-sage-600 underline">Privacy Policy</Link>{" "}
         or [insert opt-out form/link before launch]. Note:
         opting out means we cannot match you with builders, since matching
         requires sharing your details.
@@ -50,7 +51,7 @@ export default function DisclosuresPage() {
       </p>
 
       <LegalH2>Contact</LegalH2>
-      <p>Questions? See the contact details in our <a href="/privacy" className="text-sage-600 underline">Privacy Policy</a>.</p>
+      <p>Questions? See the contact details in our <Link href="/privacy" className="text-sage-600 underline">Privacy Policy</Link>.</p>
     </LegalPage>
   );
 }

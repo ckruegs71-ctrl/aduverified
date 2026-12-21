@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { STATES } from "@/lib/states";
+import { captureUtmFromLocation } from "@/lib/utm";
 
 type FormData = {
   // Step 1
@@ -72,11 +75,23 @@ type Status = "idle" | "submitting" | "success" | "error" | "ineligible";
 
 const TOTAL_STEPS = 5;
 
+function stateFromSearchParams(searchParams: URLSearchParams): string {
+  const raw = searchParams.get("state");
+  if (!raw) return "";
+  const code = raw.toUpperCase();
+  return STATES.some((s) => s.code === code) ? code : "";
+}
+
 export function LeadForm() {
+  const searchParams = useSearchParams();
   const [step, setStep] = useState(1);
   const [data, setData] = useState<FormData>(INITIAL);
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  // Prefill from ?state=<code> without writing to state inside an effect.
+  const formData: FormData = data.state
+    ? data
+    : { ...data, state: stateFromSearchParams(searchParams) };
 
   // Scroll the form section back to the top whenever the step changes,
   // so the next step's first question is visible without the user scrolling up.
@@ -92,16 +107,9 @@ export function LeadForm() {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [step]);
 
-  // Pre-fill state from ?state=<code> when coming from the cost calculator
-  // or any other deep link. Matches case-insensitively against state codes.
+  // Capture landing UTMs in case this form mounted before UtmCapture.
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const raw = params.get("state");
-    if (!raw) return;
-    const code = raw.toUpperCase();
-    if (STATES.some((s) => s.code === code)) {
-      setData((d) => (d.state ? d : { ...d, state: code }));
-    }
+    captureUtmFromLocation();
   }, []);
 
   function update<K extends keyof FormData>(key: K, value: FormData[K]) {
@@ -110,7 +118,7 @@ export function LeadForm() {
 
   function canAdvance(): boolean {
     if (step === 1) {
-      return Boolean(data.state && data.zip.length >= 5 && data.lot_size && data.property_owned && data.hoa_present);
+      return Boolean(formData.state && formData.zip.length >= 5 && formData.lot_size && formData.property_owned && formData.hoa_present);
     }
     if (step === 2) {
       return Boolean(data.build_type && data.sqft_range && data.bedrooms && data.bathrooms && data.pre_approved_plan_interest);
@@ -135,7 +143,7 @@ export function LeadForm() {
   }
 
   async function handleNext() {
-    if (step === 1 && data.property_owned !== "i_own") {
+    if (step === 1 && formData.property_owned !== "i_own") {
       // RESPA gate: only "I own" can submit a lead.
       setStatus("ineligible");
       return;
@@ -148,10 +156,11 @@ export function LeadForm() {
     setStatus("submitting");
     setErrorMessage("");
     try {
+      const utm = captureUtmFromLocation();
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...formData, ...utm }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -241,11 +250,11 @@ export function LeadForm() {
       </div>
 
       <div className="mt-8">
-        {step === 1 && <Step1 data={data} update={update} />}
-        {step === 2 && <Step2 data={data} update={update} />}
-        {step === 3 && <Step3 data={data} update={update} />}
-        {step === 4 && <Step4 data={data} update={update} />}
-        {step === 5 && <Step5 data={data} update={update} />}
+        {step === 1 && <Step1 data={formData} update={update} />}
+        {step === 2 && <Step2 data={formData} update={update} />}
+        {step === 3 && <Step3 data={formData} update={update} />}
+        {step === 4 && <Step4 data={formData} update={update} />}
+        {step === 5 && <Step5 data={formData} update={update} />}
       </div>
 
       {status === "error" ? (
@@ -677,8 +686,8 @@ function Step5({ data, update }: StepProps) {
             technology. Consent is not a condition of any purchase. Message
             frequency varies; msg &amp; data rates may apply. Reply STOP to opt
             out, HELP for help. I&apos;ve read the{" "}
-            <a href="/privacy" className="text-sage-600 underline">Privacy Policy</a>{" "}
-            and <a href="/terms" className="text-sage-600 underline">Terms</a>, and I
+            <Link href="/privacy" className="text-sage-600 underline">Privacy Policy</Link>{" "}
+            and <Link href="/terms" className="text-sage-600 underline">Terms</Link>, and I
             acknowledge that ADUVerified is an advertising service and is{" "}
             <strong className="text-ink">not responsible for builder performance, contracts, or project outcomes</strong>.{" "}
             <span className="text-ink-muted font-medium">(Required)</span>

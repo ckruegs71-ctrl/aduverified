@@ -58,10 +58,9 @@ export const STATES: StateInfo[] = [
     slug: "california",
     shortLawSummary:
       "California leads the country on ADU legalization. State law SB-9 and SB-1211 require cities to allow ADUs on most single-family lots and limit owner-occupancy restrictions. Many cities run their own pre-approved plan programs that compress the permit timeline from months to weeks.",
-    officialLawUrl:
-      "https://www.hcd.ca.gov/policy-and-research/accessory-dwelling-units",
+    officialLawUrl: "https://www.hcd.ca.gov/building-standards/adu",
     officialLawLabel: "California HCD — Accessory Dwelling Units",
-    lastReviewed: "2026-05-29",
+    lastReviewed: "2026-12-21",
     lawOverview: [
       {
         heading: "Are ADUs legal in California?",
@@ -97,10 +96,9 @@ export const STATES: StateInfo[] = [
     slug: "oregon",
     shortLawSummary:
       "Oregon's HB 2001 made ADUs legal statewide on single-family lots. Portland has its own ADU permitting process with streamlined options for detached ADUs. Smaller cities are catching up with their own pre-approved plan offerings.",
-    officialLawUrl:
-      "https://www.oregon.gov/lcd/UP/Pages/Housing-Choices.aspx",
-    officialLawLabel: "Oregon DLCD — Housing Choices",
-    lastReviewed: "2026-05-29",
+    officialLawUrl: "https://www.oregon.gov/lcd/housing/pages/choice.aspx",
+    officialLawLabel: "Oregon DLCD — Housing Choice / ADUs",
+    lastReviewed: "2026-12-21",
     lawOverview: [
       {
         heading: "Are ADUs legal in Oregon?",
@@ -133,9 +131,9 @@ export const STATES: StateInfo[] = [
     shortLawSummary:
       "Washington's HB 1110 requires cities with more than 25,000 residents to allow at least two ADUs per lot. Seattle's DADU (Detached ADU) program leads the state with clear permit pathways and growing builder participation.",
     officialLawUrl:
-      "https://www.commerce.wa.gov/growing-the-economy/growth-management/middle-housing/",
-    officialLawLabel: "WA Dept. of Commerce — Middle Housing",
-    lastReviewed: "2026-05-29",
+      "https://www.commerce.wa.gov/growth-management/housing-planning/adus/",
+    officialLawLabel: "WA Dept. of Commerce — Accessory Dwelling Units",
+    lastReviewed: "2026-12-21",
     lawOverview: [
       {
         heading: "Are ADUs legal in Washington?",
@@ -167,9 +165,9 @@ export const STATES: StateInfo[] = [
     slug: "colorado",
     shortLawSummary:
       "Colorado HB24-1152 (2024) requires major cities to allow ADUs. Denver and Boulder are leading the state with city-specific ADU programs, and Front Range builder activity is growing fast as homeowners take advantage of the new rules.",
-    officialLawUrl: "https://cdola.colorado.gov/accessory-dwelling-units",
+    officialLawUrl: "https://dlg.colorado.gov/accessory-dwelling-units",
     officialLawLabel: "Colorado DOLA — Accessory Dwelling Units",
-    lastReviewed: "2026-05-29",
+    lastReviewed: "2026-12-21",
     lawOverview: [
       {
         heading: "Are ADUs legal in Colorado?",
@@ -203,9 +201,9 @@ export const STATES: StateInfo[] = [
     shortLawSummary:
       "Texas doesn't have a statewide ADU mandate, but most cities allow ADUs subject to local zoning. Austin has the most ADU-friendly rules in the state. Texas is also the country's barndominium capital — a unique build category that overlaps with ADU and pre-fab markets.",
     officialLawUrl:
-      "https://www.austintexas.gov/department/accessory-dwelling-units",
-    officialLawLabel: "City of Austin — Accessory Dwelling Units",
-    lastReviewed: "2026-05-29",
+      "https://www.austintexas.gov/development-services/additional-dwelling-units",
+    officialLawLabel: "City of Austin — Additional Dwelling Units",
+    lastReviewed: "2026-12-21",
     lawOverview: [
       {
         heading: "Are ADUs legal in Texas?",
@@ -236,10 +234,11 @@ export const STATES: StateInfo[] = [
     name: "Arizona",
     slug: "arizona",
     shortLawSummary:
-      "Arizona is an emerging ADU market, with Phoenix and Tucson leading on permit pathways. Most builds happen as detached ADUs or casitas on larger suburban lots. Builder density is lower than the coasts, so leads are matched to the most relevant specialist rather than auctioned to multiple.",
-    officialLawUrl: "https://www.phoenix.gov/pdd",
-    officialLawLabel: "City of Phoenix — Planning & Development",
-    lastReviewed: "2026-05-29",
+      "Arizona is an emerging ADU market, with Phoenix and Tucson leading on permit pathways. Most builds happen as detached ADUs or casitas on larger suburban lots. Submit your project once and we will match you with up to three ADU builders who serve Arizona.",
+    officialLawUrl:
+      "https://www.phoenix.gov/administration/departments/pdd/residential-building/accessory-dwelling-units.html",
+    officialLawLabel: "City of Phoenix — Accessory Dwelling Units",
+    lastReviewed: "2026-12-21",
     lawOverview: [
       {
         heading: "Are ADUs legal in Arizona?",
@@ -254,15 +253,15 @@ export const STATES: StateInfo[] = [
       {
         heading: "Cost and timeline in Arizona",
         body:
-          "A permitted detached casita in the Phoenix or Tucson metro generally runs $160K–$330K turnkey. Plan on 7–12 months. Because qualified ADU builders are more limited here, we match Arizona leads to the single best-fit specialist rather than auctioning to several.",
+          "A permitted detached casita in the Phoenix or Tucson metro generally runs $160K–$330K turnkey. Plan on 7–12 months. We'll match you with up to three Arizona ADU builders who know local casita permitting — free, no obligation.",
       },
     ],
     preApprovedPrograms: [
       { city: "Phoenix", programName: "Phoenix Casita Permitting" },
       { city: "Tucson", programName: "Tucson ADU Permitting" },
     ],
-    distributionMode: "exclusive",
-    competeBuilderCount: 1,
+    distributionMode: "compete",
+    competeBuilderCount: 3,
     pricePerLeadSharedCents: 0,
     pricePerLeadExclusiveCents: 29900,
   },

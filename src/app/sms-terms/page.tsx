@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage, LegalH2 } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
@@ -46,14 +47,14 @@ export default function SmsTermsPage() {
       <LegalH2>Privacy</LegalH2>
       <p>
         Your mobile information is handled per our{" "}
-        <a href="/privacy" className="text-sage-600 underline">Privacy Policy</a>.
+        <Link href="/privacy" className="text-sage-600 underline">Privacy Policy</Link>.
         [Before launch: confirm carrier 10DLC registration and align this
         language with the registered campaign, accounting for the fact that
         inquiry details are shared with matched builders.]
       </p>
 
       <LegalH2>Contact</LegalH2>
-      <p>Questions? See the contact details in our <a href="/privacy" className="text-sage-600 underline">Privacy Policy</a>.</p>
+      <p>Questions? See the contact details in our <Link href="/privacy" className="text-sage-600 underline">Privacy Policy</Link>.</p>
     </LegalPage>
   );
 }
