@@ -19,6 +19,10 @@ We currently serve California, Oregon, Washington, Colorado, Texas, and Arizona.
 
 ## Key pages
 - ${SITE_URL}/: Get matched with ADU builders (lead form)
+- ${SITE_URL}/guides: Hub for long-form ADU guides (financing, California AB 956, garage conversion vs. detached)
+- ${SITE_URL}/guides/adu-financing: How to finance an ADU — HELOC, cash-out refinance, renovation loans (HomeStyle, FHA 203(k)), construction loans, and cash. Educational; no interest rates or loan approvals.
+- ${SITE_URL}/guides/california-ab-956-two-detached-adus: California AB 956, effective January 1, 2027 — two detached ADUs up to 800 sq ft on many single-family lots, ministerial approval, 4-ft setbacks, 30+ day rentals, JADU tradeoff, 750 sq ft impact-fee line.
+- ${SITE_URL}/guides/garage-conversion-vs-detached-adu: Garage conversion vs. detached ADU — cost drivers, slab/sewer/panel surprises, rental payback formula, quote checklist.
 - ${SITE_URL}/faq: ~30 answers on ADU costs, permits, financing, pre-approved plans, timelines, and process
 - ${SITE_URL}/about: Who we are, how the matching service works, and which licensing boards homeowners should check before hiring a builder
 

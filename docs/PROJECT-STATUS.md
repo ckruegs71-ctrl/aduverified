@@ -28,6 +28,7 @@ Editorial / Craftsman: **Newsreader** (display serif) + **Hanken Grotesk** (body
   - 7 city ADU cost guides: `/los-angeles/adu-cost`, `/san-diego/adu-cost`, `/sacramento/adu-cost`, `/portland/adu-cost`, `/seattle/adu-cost`, `/phoenix/adu-cost`, `/austin/adu-cost`
   - LA Standard Plan Program guide: `/los-angeles/standard-plan-program`
   - Free cost calculator: `/tools/adu-cost-calculator`
+  - Guides hub and first three guides: `/guides`, `/guides/adu-financing`, `/guides/california-ab-956-two-detached-adus`, `/guides/garage-conversion-vs-detached-adu`
 - **Global nav**: `src/components/SiteHeader.tsx` + site-wide `Footer` (both mounted in `src/app/layout.tsx`); skip-to-content link.
 - **Legal starter pages** (DRAFT, attorney-review-required): `/privacy`, `/terms`, `/sms-terms`, `/disclosures`.
 - **In-memory IP rate limiter** on `/api/leads` (`src/lib/rateLimit.ts`).

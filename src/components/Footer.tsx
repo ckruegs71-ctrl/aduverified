@@ -1,3 +1,4 @@
+import { GUIDES } from "@/lib/guides";
 import { STATES } from "@/lib/states";
 
 export function Footer() {
@@ -32,6 +33,13 @@ export function Footer() {
               { href: "/about", label: "About us" },
               { href: "/faq", label: "FAQ" },
               { href: "/#lead-form", label: "Get matched" },
+            ]}
+          />
+          <FooterCol
+            title="Guides"
+            links={[
+              { href: "/guides", label: "All guides" },
+              ...GUIDES.map((g) => ({ href: g.href, label: g.cardTitle })),
             ]}
           />
           <FooterCol

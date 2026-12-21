@@ -31,7 +31,7 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="Primary">
+          <nav className="hidden md:flex items-center gap-x-5 xl:gap-x-8" aria-label="Primary">
             <Link href="/#how-it-works" className="text-sm font-medium text-ink-soft hover:text-ink underline-grow">
               How it works
             </Link>
@@ -91,6 +91,9 @@ export function SiteHeader() {
               </div>
             </div>
 
+            <Link href="/guides" className="text-sm font-medium text-ink-soft hover:text-ink underline-grow">
+              Guides
+            </Link>
             <Link href="/tools/adu-cost-calculator" className="text-sm font-medium text-ink-soft hover:text-ink underline-grow">
               Cost calculator
             </Link>
@@ -131,9 +134,13 @@ export function SiteHeader() {
 
       {/* Mobile menu */}
       {mobileOpen ? (
-        <nav className="md:hidden border-t border-rule bg-paper" aria-label="Mobile">
+        <nav
+          className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-rule bg-paper"
+          aria-label="Mobile"
+        >
           <div className="mx-auto max-w-7xl px-6 py-4 space-y-1">
             <MobileLink href="/#how-it-works" onNavigate={() => setMobileOpen(false)}>How it works</MobileLink>
+            <MobileLink href="/guides" onNavigate={() => setMobileOpen(false)}>Guides</MobileLink>
             <MobileLink href="/tools/adu-cost-calculator" onNavigate={() => setMobileOpen(false)}>Cost calculator</MobileLink>
             <MobileLink href="/faq" onNavigate={() => setMobileOpen(false)}>FAQ</MobileLink>
             <MobileLink href="/about" onNavigate={() => setMobileOpen(false)}>About</MobileLink>
