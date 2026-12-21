@@ -17,6 +17,8 @@ export function ContentPage({
   intro,
   crumbs,
   lastReviewed,
+  width = "narrow",
+  titleClassName,
   children,
 }: {
   kicker: string;
@@ -24,6 +26,9 @@ export function ContentPage({
   intro?: React.ReactNode;
   crumbs: Crumb[];
   lastReviewed?: string;
+  /** Narrow keeps long-form articles readable. Wide is for hub grids. */
+  width?: "narrow" | "wide";
+  titleClassName?: string;
   children: React.ReactNode;
 }) {
   const breadcrumbJsonLd = {
@@ -39,7 +44,11 @@ export function ContentPage({
 
   return (
     <main className="flex-1 bg-paper">
-      <div className="mx-auto max-w-4xl px-6 py-14 lg:px-10 lg:py-20">
+      <div
+        className={`mx-auto px-6 py-14 lg:px-10 lg:py-20 ${
+          width === "wide" ? "max-w-7xl" : "max-w-4xl"
+        }`}
+      >
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="font-mono text-xs text-ink-muted">
           <ol className="flex flex-wrap items-center gap-2">
@@ -58,7 +67,13 @@ export function ContentPage({
         </nav>
 
         <p className="kicker mt-8">{kicker}</p>
-        <h1 className="display mt-3 text-[clamp(2.25rem,5vw,3.75rem)]">{title}</h1>
+        <h1
+          className={
+            titleClassName ?? "display mt-3 text-[clamp(2.25rem,5vw,3.75rem)]"
+          }
+        >
+          {title}
+        </h1>
         {intro ? (
           <p className="mt-5 text-lg text-ink-soft leading-relaxed max-w-2xl">{intro}</p>
         ) : null}

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { GUIDES, GUIDES_REVIEWED } from "@/lib/guides";
 import { STATES } from "@/lib/states";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
@@ -64,6 +65,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    {
+      url: `${SITE_URL}/guides`,
+      lastModified: new Date(GUIDES_REVIEWED),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...GUIDES.map((g) => ({
+      url: `${SITE_URL}${g.href}`,
+      lastModified: new Date(GUIDES_REVIEWED),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 
   const stateRoutes: MetadataRoute.Sitemap = STATES.map((s) => ({

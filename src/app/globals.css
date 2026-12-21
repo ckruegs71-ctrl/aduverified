@@ -109,6 +109,11 @@ html { scroll-behavior: smooth; }
   color: var(--sage-600);
 }
 
+/* Long guide headlines need air; the default display leading is tight on purpose. */
+.display-loose {
+  line-height: 1.08;
+}
+
 .display-sm {
   font-family: var(--font-newsreader), Georgia, serif;
   font-weight: 600;
