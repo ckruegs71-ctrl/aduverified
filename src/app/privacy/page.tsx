@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" lastUpdated="2026-05-30 (draft)">
+    <LegalPage title="Privacy Policy" lastUpdated="December 21, 2026">
       <p>
         This Privacy Policy explains how ADUVerified (&ldquo;ADUVerified,&rdquo;
         &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects, uses,
         shares, and protects information when you visit{" "}
-        <strong>aduverified.com</strong> (the &ldquo;Site&rdquo;) or submit an
+        <strong>aduverified.com</strong>{" "}(the &ldquo;Site&rdquo;) or submit an
         inquiry through our form. ADUVerified is an advertising and matching
         service that connects U.S. homeowners with independent, third-party ADU
         builders. <strong>We are not a contractor, real estate broker, mortgage
@@ -180,6 +180,10 @@ export default function PrivacyPage() {
         <li>
           <strong>Google Analytics 4</strong> — aggregate site analytics
           (cookie-based, anonymized IP).
+        </li>
+        <li>
+          <strong>GoHighLevel</strong> — CRM and email/guide delivery
+          automation.
         </li>
       </ul>
       <p>
@@ -554,7 +558,7 @@ export default function PrivacyPage() {
           </a>
         </li>
         <li>
-          Mailing address: [Insert business mailing address before launch — required for CAN-SPAM compliance on marketing emails.]
+          Mailing address: 21155 Hyacinth Ave., Lakeville, MN 55044
         </li>
       </ul>
 

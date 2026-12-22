@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function SmsTermsPage() {
   return (
-    <LegalPage title="SMS Terms &amp; Conditions" lastUpdated="2026-05-28 (draft)">
+    <LegalPage title="SMS Terms &amp; Conditions" lastUpdated="December 21, 2026">
       <p>
         These SMS Terms apply to text messages sent by ADUVerified and the ADU
         builders we match you with.
@@ -48,9 +48,9 @@ export default function SmsTermsPage() {
       <p>
         Your mobile information is handled per our{" "}
         <Link href="/privacy" className="text-sage-600 underline">Privacy Policy</Link>.
-        [Before launch: confirm carrier 10DLC registration and align this
-        language with the registered campaign, accounting for the fact that
-        inquiry details are shared with matched builders.]
+        We share mobile information only with matched ADU builders as consented
+        to on the inquiry form, and we do not sell it to unrelated third-party
+        marketers.
       </p>
 
       <LegalH2>Contact</LegalH2>

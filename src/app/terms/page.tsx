@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" lastUpdated="2026-05-29 (draft)">
+    <LegalPage title="Terms of Service" lastUpdated="December 21, 2026">
       <p>
         These Terms govern your use of aduverified.com (the &ldquo;Site&rdquo;).
         By using the Site or submitting an inquiry, you agree to these Terms.
@@ -57,7 +57,7 @@ export default function TermsPage() {
 
       <LegalH2>Limitation of liability</LegalH2>
       <p>
-        To the maximum extent permitted by law, ADVUerified and its affiliates
+        To the maximum extent permitted by law, ADUVerified and its affiliates
         are not liable for any indirect, incidental, or consequential damages
         arising from your use of the Site or your dealings with any builder. The
         Site is provided &ldquo;as is&rdquo; without warranties of any kind.
@@ -65,9 +65,37 @@ export default function TermsPage() {
 
       <LegalH2>Governing law</LegalH2>
       <p>
-        These Terms are governed by the laws of [insert state of formation]
-        without regard to conflict-of-law rules. [Insert dispute-resolution /
-        arbitration clause after attorney review.]
+        These Terms are governed by the laws of the State of Minnesota, without
+        regard to conflict-of-law principles.
+      </p>
+
+      <LegalH2>Dispute resolution</LegalH2>
+      <p>
+        If a dispute arises out of or relating to these Terms or your use of the
+        Site, please first contact us at{" "}
+        <a href="mailto:chad@prismagentsolutions.com" className="text-sage-600 underline">
+          chad@prismagentsolutions.com
+        </a>{" "}
+        so we can try to resolve it informally. If we cannot resolve the dispute
+        informally, you and ADUVerified agree that the state or federal courts
+        located in Dakota County or Hennepin County, Minnesota, will have
+        exclusive jurisdiction, and you consent to venue in those courts.
+      </p>
+
+      <LegalH2>Changes to these Terms</LegalH2>
+      <p>
+        We may update these Terms from time to time. The &ldquo;Last
+        updated&rdquo; date at the top of this page reflects the most recent
+        revision. Continued use of the Site after changes take effect
+        constitutes acceptance of the updated Terms. If you do not agree to the
+        updated Terms, please stop using the Site.
+      </p>
+
+      <LegalH2>Severability</LegalH2>
+      <p>
+        If any provision of these Terms is found to be invalid or unenforceable,
+        that provision will be enforced to the maximum extent permitted, and the
+        remaining provisions will continue in full force and effect.
       </p>
 
       <LegalH2>Contact</LegalH2>
