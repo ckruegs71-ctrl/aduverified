@@ -55,7 +55,7 @@ export default function PrivacyPage() {
           previously.
         </li>
         <li>
-          <strong>Optional notes:</strong> any free-text you add in the
+          <strong>Optional notes:</strong>{" "}any free-text you add in the
           &ldquo;anything else about your project&rdquo; field (capped at 2,000
           characters server-side).
         </li>
@@ -229,7 +229,7 @@ export default function PrivacyPage() {
           deleted or anonymized.
         </li>
         <li>
-          <strong>Marketing list:</strong> retained until you unsubscribe; after
+          <strong>Marketing list:</strong>{" "}retained until you unsubscribe; after
           unsubscribe, kept only as a suppression record so we don&apos;t
           contact you again.
         </li>

@@ -40,7 +40,7 @@ export default function TermsPage() {
       <LegalH2>Builder matching &amp; contact</LegalH2>
       <p>
         When you submit an inquiry and provide consent, your information may be
-        shared with <strong>at least two and up to three</strong> matched ADU
+        shared with <strong>at least two and up to three</strong>{" "}matched ADU
         builders who may contact you directly. We do not send your inquiry to a
         single builder — if we don&apos;t have at least two suitable builders in
         your area at the time of your inquiry, we&apos;ll contact you directly
