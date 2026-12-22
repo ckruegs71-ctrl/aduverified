@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function DisclosuresPage() {
   return (
-    <LegalPage title="Disclosures" lastUpdated="2026-05-29 (draft)">
+    <LegalPage title="Disclosures" lastUpdated="December 21, 2026">
       <LegalH2>Paid relationship disclosure (FTC)</LegalH2>
       <p>
         ADUVerified is an advertising service. We are compensated by ADU builders
@@ -27,9 +27,15 @@ export default function DisclosuresPage() {
         inquiry details with matched builders, this opt-out applies to you. To
         opt out, use the contact details in our{" "}
         <Link href="/privacy" className="text-sage-600 underline">Privacy Policy</Link>{" "}
-        or [insert opt-out form/link before launch]. Note:
-        opting out means we cannot match you with builders, since matching
-        requires sharing your details.
+        or{" "}
+        <a
+          href="mailto:chad@prismagentsolutions.com?subject=Do%20Not%20Sell%20or%20Share%20My%20Personal%20Information"
+          className="text-sage-600 underline"
+        >
+          submit an opt-out request by email
+        </a>
+        . Note: opting out means we cannot match you with builders, since
+        matching requires sharing your details.
       </p>
 
       <LegalH2>Always multiple builder options</LegalH2>
