@@ -319,6 +319,10 @@ export default function Ab956GuidePage() {
           , or{" "}
           <Link href="/sacramento/adu-cost" className="text-sage-600 underline-grow">
             Sacramento
+          </Link>
+          , or{" "}
+          <Link href="/san-jose/adu-cost" className="text-sage-600 underline-grow">
+            San Jose
           </Link>{" "}
           cost page. The calculator is a planning range, not a fee quote.
         </p>

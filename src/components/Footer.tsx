@@ -48,6 +48,7 @@ export function Footer() {
               { href: "/los-angeles/adu-cost", label: "Los Angeles" },
               { href: "/san-diego/adu-cost", label: "San Diego" },
               { href: "/sacramento/adu-cost", label: "Sacramento" },
+              { href: "/san-jose/adu-cost", label: "San Jose" },
               { href: "/portland/adu-cost", label: "Portland" },
               { href: "/seattle/adu-cost", label: "Seattle" },
               { href: "/phoenix/adu-cost", label: "Phoenix" },

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentPage } from "@/components/ContentPage";
 import { JsonLd } from "@/components/JsonLd";
+import { CITY_COST_LINKS } from "@/lib/guides";
 import { STATES, getStateBySlug } from "@/lib/states";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
@@ -100,6 +101,30 @@ export default async function StatePage({
           Always verify current rules with the official source before making decisions.
         </p>
       </div>
+
+      {info.code === "CA" ? (
+        <section className="mt-12">
+          <h2 className="display-sm text-xl text-ink mb-4">
+            California city ADU cost guides
+          </h2>
+          <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-4">
+            Local cost pages cover permit programs, fees, and planning ranges
+            for the California cities we track, including San Jose and the Bay
+            Area.
+          </p>
+          <div className="flex flex-wrap gap-x-6 gap-y-3">
+            {CITY_COST_LINKS.filter((c) => c.state === "CA").map((c) => (
+              <Link
+                key={c.href}
+                href={c.href}
+                className="text-sm font-medium text-sage-600 underline-grow"
+              >
+                {c.label} ADU cost
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {/* Pre-approved programs by city */}
       {info.preApprovedPrograms.length > 0 ? (
