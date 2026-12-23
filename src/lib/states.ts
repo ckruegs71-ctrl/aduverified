@@ -80,7 +80,11 @@ export const STATES: StateInfo[] = [
     ],
     preApprovedPrograms: [
       { city: "Los Angeles", programName: "LA Standard Plan Program" },
-      { city: "San Jose", programName: "San Jose Pre-Approved ADU Program" },
+      {
+        city: "San Jose",
+        programName: "San Jose Preapproved ADU Program",
+        url: "https://www.sanjoseca.gov/business/development-services-permit-center/accessory-dwelling-units-adus/preapproved-adus",
+      },
       { city: "San Diego", programName: "Permit-Ready ADU Program (PRADU)" },
       { city: "Sacramento", programName: "Permit-Ready ADU" },
       { city: "Oakland", programName: "Pre-Approved ADU" },
