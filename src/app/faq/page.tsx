@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentPage } from "@/components/ContentPage";
+import { GuideOptInCard } from "@/components/GuideOptInCard";
 import { JsonLd } from "@/components/JsonLd";
 import { FAQ_CATEGORIES, ALL_FAQS } from "@/lib/faqs";
 
@@ -65,6 +66,8 @@ export default function FaqPage() {
           </section>
         ))}
       </div>
+
+      <GuideOptInCard />
 
       {/* CTA */}
       <div className="mt-16 border-t border-rule pt-10">

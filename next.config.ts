@@ -4,15 +4,17 @@ const isDev = process.env.NODE_ENV !== "production";
 
 // Pragmatic CSP: locks down framing/base/form/object while allowing what the
 // app actually uses (Next inline bootstrap, our inline JSON-LD, Google
-// Analytics 4, self-hosted next/font). 'unsafe-eval' only in dev (HMR).
-// Tighten with nonces later.
+// Analytics 4, self-hosted next/font, and the GoHighLevel guide-request
+// form embed). 'unsafe-eval' only in dev (HMR). Tighten with nonces later.
+const GHL_FORM_ORIGIN = "https://link.prismagentsolutions.com";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com ${GHL_FORM_ORIGIN}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.analytics.google.com",
+  `connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://*.googletagmanager.com https://*.analytics.google.com ${GHL_FORM_ORIGIN}`,
+  `frame-src 'self' ${GHL_FORM_ORIGIN}`,
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",

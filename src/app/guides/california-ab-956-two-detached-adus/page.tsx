@@ -10,6 +10,7 @@ import {
   InlineGuideCta,
   RelatedGuides,
 } from "@/components/GuideParts";
+import { GuideOptInCard } from "@/components/GuideOptInCard";
 import { JsonLd } from "@/components/JsonLd";
 import {
   GUIDES_REVIEWED,
@@ -511,6 +512,8 @@ export default function Ab956GuidePage() {
         sources={SOURCES}
         note={`Last reviewed: ${GUIDES_REVIEWED}. AB 956 takes effect January 1, 2027. This is an explanation of public statutes, not legal, tax, or lending advice. Ordinances, fee schedules, and agency selling guides move; the linked official text controls.`}
       />
+
+      <GuideOptInCard />
 
       <GuideBottomCta
         guide={guide.slug}

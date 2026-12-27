@@ -10,6 +10,7 @@ import {
   InlineGuideCta,
   RelatedGuides,
 } from "@/components/GuideParts";
+import { GuideOptInCard } from "@/components/GuideOptInCard";
 import { JsonLd } from "@/components/JsonLd";
 import {
   GUIDES_REVIEWED,
@@ -532,6 +533,8 @@ export default function AduFinancingGuidePage() {
         sources={SOURCES}
         note={`Last reviewed: ${GUIDES_REVIEWED}. Loan products, LTV caps, renovation ceilings, and ADU counts in agency guides change. Open the linked section and ask the lender which version they use. Nothing here is a rate, a commitment, or tax advice.`}
       />
+
+      <GuideOptInCard />
 
       <GuideBottomCta
         guide={guide.slug}

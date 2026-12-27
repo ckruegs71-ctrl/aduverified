@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/ContentPage";
 import { GuideCta } from "@/components/GuideCta";
+import { GuideOptInCard } from "@/components/GuideOptInCard";
 import { JsonLd } from "@/components/JsonLd";
 import { CITY_COST_LINKS, GUIDES, GUIDES_REVIEWED } from "@/lib/guides";
 import Link from "next/link";
@@ -93,6 +94,8 @@ export default function GuidesPage() {
           </GuideCta>
         ))}
       </div>
+
+      <GuideOptInCard />
 
       <div className="mt-16 grid gap-12 border-t border-rule pt-12 md:grid-cols-2">
         <div>
