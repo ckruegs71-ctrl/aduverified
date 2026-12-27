@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CityCostRelatedLinks } from "@/components/CityCostRelatedLinks";
 import { ContentPage } from "@/components/ContentPage";
 import { JsonLd } from "@/components/JsonLd";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 const PAGE_PATH = "/austin/adu-cost";
-const LAST_REVIEWED = "2026-12-21";
+const LAST_REVIEWED = "2026-12-27";
 
 export const metadata: Metadata = {
-  title: "How Much Does an ADU Cost in Austin? (2026 Guide)",
+  title: "Austin ADU Cost 2026: Prices, Fees & Timeline",
   description:
-    "Detached ADUs in Austin run $150K–$300K in 2026; garage conversions $40K–$200K. Austin HOME Initiative reform makes ADU permits easier than ever. Full breakdown.",
+    "Austin detached ADUs typically cost $150K–$300K in 2026; garage conversions $40K–$200K. HOME Initiative, permit fees, timelines, and ROI for homeowners.",
   alternates: { canonical: PAGE_PATH },
   openGraph: {
-    title: "How Much Does an ADU Cost in Austin? (2026 Guide)",
+    title: "Austin ADU Cost 2026: Prices, Fees & Timeline",
     description:
-      "Austin ADUs $150K–$300K, garage conversions $40K–$200K. HOME Initiative + lower Texas labor costs. Full breakdown and ROI.",
+      "Austin detached ADUs typically cost $150K–$300K in 2026; garage conversions $40K–$200K. HOME Initiative, permit fees, timelines, and ROI.",
     url: `${SITE_URL}${PAGE_PATH}`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
@@ -41,6 +42,14 @@ const FAQS: { q: string; a: string }[] = [
   {
     q: "What permit fees should I expect in Austin?",
     a: "Austin ADU permit fees typically total $6,000–$16,000 — city permits run $2,000–$5,000, plus trade permits (electrical/plumbing/mechanical) and impact fees. Plan check is included in the building permit fee. Austin Energy and Austin Water charges may apply if utility upgrades are needed.",
+  },
+  {
+    q: "What impact fees apply to an Austin ADU?",
+    a: "Austin impact fees on this guide's soft-cost stack run $0–$8,000, depending on the lot and whether utility upgrades are required. Soft costs overall are $10,000–$22,000 on top of construction. Confirm current City of Austin fees before you file.",
+  },
+  {
+    q: "How long does it take to build an ADU in Austin?",
+    a: "The Texas ADU guide on this site uses a 7–12 month planning window from contract to final inspection for a permitted detached ADU. Austin's HOME Initiative streamlined review versus earlier city rules, but design, utility upgrades, heritage-tree constraints, and builder schedule still move the calendar. Prefab or modular units can compress construction time. Confirm current City of Austin review times before you lock a start date.",
   },
   {
     q: "How much rent can a 1-bedroom ADU in Austin get?",
@@ -93,7 +102,7 @@ export default function AustinAduCostPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How Much Does an ADU Cost in Austin? (2026 Guide)",
+    headline: "Austin ADU Cost 2026: Prices, Fees & Timeline",
     datePublished: "2026-06-14",
     dateModified: LAST_REVIEWED,
     author: { "@type": "Organization", name: "ADUVerified", url: SITE_URL },
@@ -240,7 +249,7 @@ export default function AustinAduCostPage() {
         <h2 className="display-sm text-2xl text-ink mb-4">How to lower the cost</h2>
         <ol className="space-y-5 max-w-prose">
           <li><p className="text-ink font-medium">1. Stick to a slab foundation (Austin standard)</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">Pier-and-beam or post-tension foundations add $8K–$25K. Use slab unless soil testing requires otherwise.</p></li>
-          <li><p className="text-ink font-medium">2. Choose attached garage over detached for conversions</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">No underground utility trenching needed — saves $8K–$25K.</p></li>
+          <li><p className="text-ink font-medium">2. Choose attached garage over detached for conversions</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">No underground utility trenching needed — saves $8K–$25K. Compare conversion vs. new construction in our <Link href="/guides/garage-conversion-vs-detached-adu" className="text-sage-600 underline-grow">garage conversion vs. detached ADU guide</Link>.</p></li>
           <li><p className="text-ink font-medium">3. Get 3+ written bids</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">Austin builder bids vary 25–40% for identical scopes.</p></li>
           <li><p className="text-ink font-medium">4. Use a prefab/modular vendor</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">$110K–$220K all-in with much faster timelines. Several Texas-based prefab vendors serve the Austin market.</p></li>
         </ol>
@@ -284,12 +293,13 @@ export default function AustinAduCostPage() {
           Get matched with up to 3 Austin ADU builders
           <span aria-hidden>→</span>
         </Link>
-        <p className="mt-6 text-sm text-ink-muted">
-          See also our{" "}
-          <Link href="/tools/adu-cost-calculator" className="text-sage-600 underline-grow">free ADU cost calculator</Link>{" "}
-          or the <Link href="/texas" className="text-sage-600 underline-grow">Texas ADU guide</Link>.
-        </p>
       </div>
+
+      <CityCostRelatedLinks
+        cityName="Austin"
+        stateHref="/texas"
+        stateName="Texas"
+      />
 
       <section className="mt-14 border-t border-rule pt-10">
         <p className="kicker mb-4">Frequently asked</p>

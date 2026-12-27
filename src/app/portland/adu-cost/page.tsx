@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CityCostRelatedLinks } from "@/components/CityCostRelatedLinks";
 import { ContentPage } from "@/components/ContentPage";
 import { JsonLd } from "@/components/JsonLd";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 const PAGE_PATH = "/portland/adu-cost";
-const LAST_REVIEWED = "2026-12-21";
+const LAST_REVIEWED = "2026-12-27";
 
 export const metadata: Metadata = {
-  title: "How Much Does an ADU Cost in Portland? (2026 Guide)",
+  title: "Portland ADU Cost 2026: Prices, Fees & SDC",
   description:
-    "Detached ADUs in Portland run $180K–$280K in 2026; garage conversions $90K–$150K. Portland's SDC waiver for ADUs under 800 sqft expires 2026 — full breakdown, urgency, and ROI.",
+    "Portland detached ADUs typically cost $180K–$280K in 2026; garage conversions $90K–$150K. SDC waiver, permit fees, timelines, and ROI for homeowners.",
   alternates: { canonical: PAGE_PATH },
   openGraph: {
-    title: "How Much Does an ADU Cost in Portland? (2026 Guide)",
+    title: "Portland ADU Cost 2026: Prices, Fees & SDC",
     description:
-      "Portland detached ADUs $180K–$280K, garage conversions $90K–$150K. SDC waiver expires 2026 — file fast to save $7K–$12K.",
+      "Portland detached ADUs typically cost $180K–$280K in 2026; garage conversions $90K–$150K. SDC waiver, permit fees, timelines, and ROI.",
     url: `${SITE_URL}${PAGE_PATH}`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
@@ -25,6 +26,10 @@ const FAQS: { q: string; a: string }[] = [
   {
     q: "How much does it cost to build an ADU in Portland in 2026?",
     a: "In 2026, a detached ADU in Portland typically costs $180,000–$280,000 all-in ($260–$380 per square foot). Garage conversions run $90,000–$150,000. Portland is moderate cost for the West Coast — cheaper than Seattle, much cheaper than the California cities — but Oregon's SDC fees can add $10K–$25K on top if you build over 800 sqft.",
+  },
+  {
+    q: "What permit fees should I expect for a Portland ADU?",
+    a: "Portland plan check plus the building permit is listed at $3,000–$8,000. Soft costs overall run $13,000–$30,000 when the SDC waiver applies. System Development Charges are separate and typically add $10,000–$25,000 if they are not waived. Confirm current BDS fees and whether your application still qualifies for the waiver.",
   },
   {
     q: "What's the Portland SDC waiver and why does it matter NOW?",
@@ -93,7 +98,7 @@ export default function PortlandAduCostPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How Much Does an ADU Cost in Portland? (2026 Guide)",
+    headline: "Portland ADU Cost 2026: Prices, Fees & SDC",
     datePublished: "2026-06-14",
     dateModified: LAST_REVIEWED,
     author: { "@type": "Organization", name: "ADUVerified", url: SITE_URL },
@@ -254,7 +259,7 @@ export default function PortlandAduCostPage() {
           <li><p className="text-ink font-medium">1. File before SDC waiver expiry ($7K–$12K saved)</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">Time-sensitive — confirm current deadline with Portland BDS.</p></li>
           <li><p className="text-ink font-medium">2. Stay under 800 sqft</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">The SDC threshold. Going over triggers full SDC charges.</p></li>
           <li><p className="text-ink font-medium">3. Get 3+ written bids</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">Portland builder bids vary 25–35% for identical scopes.</p></li>
-          <li><p className="text-ink font-medium">4. Consider garage conversion</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">$90K–$150K vs $180K+ for new detached. Many Portland garages need significant code-upgrade work though.</p></li>
+          <li><p className="text-ink font-medium">4. Consider garage conversion</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">$90K–$150K vs $180K+ for new detached. Many Portland garages need significant code-upgrade work though. Compare the tradeoffs in our <Link href="/guides/garage-conversion-vs-detached-adu" className="text-sage-600 underline-grow">garage conversion vs. detached ADU guide</Link>.</p></li>
         </ol>
       </section>
 
@@ -295,12 +300,13 @@ export default function PortlandAduCostPage() {
           Get matched with up to 3 Portland ADU builders
           <span aria-hidden>→</span>
         </Link>
-        <p className="mt-6 text-sm text-ink-muted">
-          See also our{" "}
-          <Link href="/tools/adu-cost-calculator" className="text-sage-600 underline-grow">free ADU cost calculator</Link>{" "}
-          or the <Link href="/oregon" className="text-sage-600 underline-grow">Oregon ADU guide</Link>.
-        </p>
       </div>
+
+      <CityCostRelatedLinks
+        cityName="Portland"
+        stateHref="/oregon"
+        stateName="Oregon"
+      />
 
       <section className="mt-14 border-t border-rule pt-10">
         <p className="kicker mb-4">Frequently asked</p>

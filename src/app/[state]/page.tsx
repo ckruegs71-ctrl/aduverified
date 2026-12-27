@@ -102,18 +102,17 @@ export default async function StatePage({
         </p>
       </div>
 
-      {info.code === "CA" ? (
+      {CITY_COST_LINKS.some((c) => c.state === info.code) ? (
         <section className="mt-12">
           <h2 className="display-sm text-xl text-ink mb-4">
-            California city ADU cost guides
+            {info.name} city ADU cost guides
           </h2>
           <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-4">
             Local cost pages cover permit programs, fees, and planning ranges
-            for the California cities we track, including San Jose and the Bay
-            Area.
+            for the {info.name} cities we track.
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-3">
-            {CITY_COST_LINKS.filter((c) => c.state === "CA").map((c) => (
+            {CITY_COST_LINKS.filter((c) => c.state === info.code).map((c) => (
               <Link
                 key={c.href}
                 href={c.href}

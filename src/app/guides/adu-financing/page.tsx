@@ -500,6 +500,22 @@ export default function AduFinancingGuidePage() {
               San Diego
             </Link>
             ,{" "}
+            <Link href="/phoenix/adu-cost" className="text-sage-600 underline-grow">
+              Phoenix
+            </Link>
+            ,{" "}
+            <Link href="/seattle/adu-cost" className="text-sage-600 underline-grow">
+              Seattle
+            </Link>
+            ,{" "}
+            <Link href="/portland/adu-cost" className="text-sage-600 underline-grow">
+              Portland
+            </Link>
+            ,{" "}
+            <Link href="/austin/adu-cost" className="text-sage-600 underline-grow">
+              Austin
+            </Link>
+            ,{" "}
             <Link href="/sacramento/adu-cost" className="text-sage-600 underline-grow">
               Sacramento
             </Link>

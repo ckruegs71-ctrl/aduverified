@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CityCostRelatedLinks } from "@/components/CityCostRelatedLinks";
 import { ContentPage } from "@/components/ContentPage";
 import { JsonLd } from "@/components/JsonLd";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 const PAGE_PATH = "/los-angeles/adu-cost";
-const LAST_REVIEWED = "2026-12-21";
+const LAST_REVIEWED = "2026-12-27";
 
 export const metadata: Metadata = {
-  title: "How Much Does an ADU Cost in Los Angeles? (2026 Guide)",
+  title: "Los Angeles ADU Cost 2026: Prices, Fees & ROI",
   description:
-    "Detached ADUs in LA run $200K–$400K in 2026; garage conversions $100K–$220K. Full cost breakdown by build type, soft costs, the LA Standard Plan Program, and ROI — fully cited.",
+    "Los Angeles detached ADUs typically cost $200K–$400K in 2026; garage conversions $100K–$220K. Standard Plan savings, permit fees, timelines, and ROI.",
   alternates: { canonical: PAGE_PATH },
   openGraph: {
-    title: "How Much Does an ADU Cost in Los Angeles? (2026 Guide)",
+    title: "Los Angeles ADU Cost 2026: Prices, Fees & ROI",
     description:
-      "Detached ADUs in LA run $200K–$400K in 2026; garage conversions $100K–$220K. Full cost breakdown by build type, soft costs, the LA Standard Plan Program, and ROI.",
+      "Los Angeles detached ADUs typically cost $200K–$400K in 2026; garage conversions $100K–$220K. Standard Plan savings, fees, timelines, and ROI.",
     url: `${SITE_URL}${PAGE_PATH}`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
@@ -35,7 +36,11 @@ const FAQS: { q: string; a: string }[] = [
     a: "The LA Standard Plan Program (run by LADBS) gets your plans through plan check much faster — weeks instead of months — because they're already pre-approved for code compliance. One plan, YOU-ADU, is free for property owners to use; others from firms like Abodu, Cottage, Villa Homes, and Connect Homes are sold by the design firm but skip most of the architecture spend. Combined with reduced design fees and faster permitting, homeowners typically save $10,000–$20,000 plus several months of project time.",
   },
   {
-    q: "Are ADU permit fees waived for smaller units in LA?",
+    q: "What permit fees should I expect for a Los Angeles ADU?",
+    a: "On a typical LA ADU, LADBS plan check is listed at $2,000–$6,000 and the building permit at $3,000–$8,000. LAUSD school fees apply at $4.79 per sqft on residential additions of 500 sqft or more, often $2,000–$5,000. Soft costs overall usually add $15,000–$35,000. Confirm current LADBS fees before you file.",
+  },
+  {
+    q: "Are ADU impact fees waived for smaller units in LA?",
     a: "Yes — under California's 2026 HCD rules, ADUs under 750 square feet are exempt from local impact fees, special-district fees, and water/sewer connection charges. ADUs under 500 square feet are also exempt from school impact fees (LAUSD charges $4.79/sqft on residential additions ≥500 sqft). These waivers can save $5,000–$15,000 versus building over the 750-sqft threshold.",
   },
   {
@@ -106,7 +111,7 @@ export default function LosAngelesAduCostPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How Much Does an ADU Cost in Los Angeles? (2026 Guide)",
+    headline: "Los Angeles ADU Cost 2026: Prices, Fees & ROI",
     datePublished: "2026-06-14",
     dateModified: LAST_REVIEWED,
     author: { "@type": "Organization", name: "ADUVerified", url: SITE_URL },
@@ -445,7 +450,15 @@ export default function LosAngelesAduCostPage() {
               You already have the foundation, walls, and roof. Conversions
               typically run $100K–$220K versus $250K+ for new detached. Big
               caveat: older garages often need structural reinforcement
-              ($10K–$25K hidden cost) to meet current code.
+              ($10K–$25K hidden cost) to meet current code. Compare the
+              tradeoffs in our{" "}
+              <Link
+                href="/guides/garage-conversion-vs-detached-adu"
+                className="text-sage-600 underline-grow"
+              >
+                garage conversion vs. detached ADU guide
+              </Link>
+              .
             </p>
           </li>
           <li>
@@ -456,7 +469,15 @@ export default function LosAngelesAduCostPage() {
               CalHFA&apos;s ADU Grant Program offers up to $40,000 for
               low-and-moderate-income homeowners to cover pre-development soft
               costs. Specialty lenders like RenoFi underwrite to the post-build
-              appraised value rather than current equity.
+              appraised value rather than current equity. Compare loan types in
+              our{" "}
+              <Link
+                href="/guides/adu-financing"
+                className="text-sage-600 underline-grow"
+              >
+                ADU financing guide
+              </Link>
+              .
             </p>
           </li>
         </ol>
@@ -557,21 +578,29 @@ export default function LosAngelesAduCostPage() {
           <Link href="/los-angeles/standard-plan-program" className="text-sage-600 underline-grow">
             LA Standard Plan Program guide
           </Link>
-          , our{" "}
-          <Link href="/tools/adu-cost-calculator" className="text-sage-600 underline-grow">
-            free ADU cost calculator
-          </Link>
-          , the{" "}
-          <Link href="/california" className="text-sage-600 underline-grow">
-            California ADU guide
-          </Link>
-          , or our{" "}
-          <Link href="/faq" className="text-sage-600 underline-grow">
-            ADU FAQ
+          {" "}and the{" "}
+          <Link href="/san-diego/adu-cost" className="text-sage-600 underline-grow">
+            San Diego ADU cost guide
           </Link>
           .
         </p>
       </div>
+
+      <CityCostRelatedLinks
+        cityName="Los Angeles"
+        stateHref="/california"
+        stateName="California"
+        extraLinks={[
+          {
+            href: "/los-angeles/standard-plan-program",
+            label: "LA Standard Plan Program",
+          },
+          {
+            href: "/guides/california-ab-956-two-detached-adus",
+            label: "California AB 956: two detached ADUs",
+          },
+        ]}
+      />
 
       {/* FAQ */}
       <section className="mt-14 border-t border-rule pt-10">

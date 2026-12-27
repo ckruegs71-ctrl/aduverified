@@ -140,7 +140,7 @@ export default function GuidesPage() {
       </div>
 
       <p className="mt-12 text-sm leading-relaxed text-ink-muted">
-        Local numbers live on the city pages:{" "}
+        Local cost, permit-fee, and timeline numbers live on the city pages:{" "}
         {CITY_COST_LINKS.map((l, i) => (
           <span key={l.href}>
             {i > 0 ? ", " : null}

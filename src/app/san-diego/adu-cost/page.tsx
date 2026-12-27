@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CityCostRelatedLinks } from "@/components/CityCostRelatedLinks";
 import { ContentPage } from "@/components/ContentPage";
 import { JsonLd } from "@/components/JsonLd";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 const PAGE_PATH = "/san-diego/adu-cost";
-const LAST_REVIEWED = "2026-12-21";
+const LAST_REVIEWED = "2026-12-27";
 
 export const metadata: Metadata = {
-  title: "How Much Does an ADU Cost in San Diego? (2026 Guide)",
+  title: "San Diego ADU Cost 2026: Prices, Fees & ROI",
   description:
-    "Detached ADUs in San Diego run $300K–$450K+ in 2026; garage conversions $80K–$200K. Full cost breakdown, the PRADU pre-approved plan program, soft costs, and ROI — fully cited.",
+    "San Diego detached ADUs typically cost $300K–$450K+ in 2026; garage conversions $80K–$200K. PRADU plans, impact-fee rules, permit timelines, and ROI.",
   alternates: { canonical: PAGE_PATH },
   openGraph: {
-    title: "How Much Does an ADU Cost in San Diego? (2026 Guide)",
+    title: "San Diego ADU Cost 2026: Prices, Fees & ROI",
     description:
-      "Detached ADUs $300K–$450K+, garage conversions $80K–$200K. PRADU program, soft costs, and ROI for San Diego in 2026.",
+      "San Diego detached ADUs typically cost $300K–$450K+ in 2026; garage conversions $80K–$200K. PRADU plans, fees, timelines, and ROI.",
     url: `${SITE_URL}${PAGE_PATH}`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
@@ -31,7 +32,11 @@ const FAQS: { q: string; a: string }[] = [
     a: "San Diego's Pre-Approved ADU (PRADU) program offers pre-reviewed plans through the Development Services Department. Picking a PRADU plan skips most of the architectural plan check — only site-specific factors get reviewed. Typical savings: $8,000–$15,000 in design + plan check costs and 2–3 months off the permitting timeline.",
   },
   {
-    q: "Are ADU fees waived for smaller units in San Diego?",
+    q: "What permit fees should I expect for a San Diego ADU?",
+    a: "On a typical San Diego ADU, DSD plan check is listed at $2,000–$5,000 and the building permit at $3,000–$7,000. School fees of $2,000–$5,000 apply at 500 sqft and larger. Soft costs overall usually add $15,000–$35,000. Verify the current DSD fee schedule for your lot before you file.",
+  },
+  {
+    q: "Are ADU impact fees waived for smaller units in San Diego?",
     a: "Yes — under California's 2026 HCD rules, ADUs under 750 square feet are exempt from local impact fees and most utility connection charges throughout San Diego. ADUs under 500 square feet skip school fees too. Combined, these waivers save $5,000–$15,000 versus building over 750 sqft.",
   },
   {
@@ -93,7 +98,7 @@ export default function SanDiegoAduCostPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How Much Does an ADU Cost in San Diego? (2026 Guide)",
+    headline: "San Diego ADU Cost 2026: Prices, Fees & ROI",
     datePublished: "2026-06-14",
     dateModified: LAST_REVIEWED,
     author: { "@type": "Organization", name: "ADUVerified", url: SITE_URL },
@@ -257,7 +262,7 @@ export default function SanDiegoAduCostPage() {
           </li>
           <li>
             <p className="text-ink font-medium">4. Consider a garage conversion</p>
-            <p className="mt-1 text-sm text-ink-soft leading-relaxed">$80K–$200K vs $300K+ for new detached. Caveat: older SD garages often need structural reinforcement ($10K–$25K).</p>
+            <p className="mt-1 text-sm text-ink-soft leading-relaxed">$80K–$200K vs $300K+ for new detached. Caveat: older SD garages often need structural reinforcement ($10K–$25K). See our <Link href="/guides/garage-conversion-vs-detached-adu" className="text-sage-600 underline-grow">garage conversion vs. detached ADU guide</Link>.</p>
           </li>
         </ol>
       </section>
@@ -300,13 +305,24 @@ export default function SanDiegoAduCostPage() {
           <span aria-hidden>→</span>
         </Link>
         <p className="mt-6 text-sm text-ink-muted">
-          See also our{" "}
-          <Link href="/tools/adu-cost-calculator" className="text-sage-600 underline-grow">free ADU cost calculator</Link>,{" "}
-          the <Link href="/los-angeles/adu-cost" className="text-sage-600 underline-grow">LA ADU cost guide</Link>,{" "}
-          the <Link href="/san-jose/adu-cost" className="text-sage-600 underline-grow">San Jose ADU cost guide</Link>,{" "}
-          or the <Link href="/california" className="text-sage-600 underline-grow">California ADU guide</Link>.
+          Compare nearby markets:{" "}
+          <Link href="/los-angeles/adu-cost" className="text-sage-600 underline-grow">LA ADU cost</Link>
+          {" "}and{" "}
+          <Link href="/san-jose/adu-cost" className="text-sage-600 underline-grow">San Jose ADU cost</Link>.
         </p>
       </div>
+
+      <CityCostRelatedLinks
+        cityName="San Diego"
+        stateHref="/california"
+        stateName="California"
+        extraLinks={[
+          {
+            href: "/guides/california-ab-956-two-detached-adus",
+            label: "California AB 956: two detached ADUs",
+          },
+        ]}
+      />
 
       <section className="mt-14 border-t border-rule pt-10">
         <p className="kicker mb-4">Frequently asked</p>
