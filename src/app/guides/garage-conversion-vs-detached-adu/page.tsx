@@ -202,7 +202,7 @@ export default function GarageVsDetachedGuidePage() {
         <p className="mb-6 max-w-prose text-base leading-relaxed text-ink-soft">
           LA is the expensive reference because that is where our most detailed
           public ranges live. Phoenix, Austin, Portland, Seattle, San Diego,
-          and Sacramento each have their own page, and the{" "}
+          Sacramento, and San Jose each have their own page, and the{" "}
           <Link href="/tools/adu-cost-calculator" className="text-sage-600 underline-grow">
             cost calculator
           </Link>{" "}
@@ -368,6 +368,10 @@ export default function GarageVsDetachedGuidePage() {
           ,{" "}
           <Link href="/sacramento/adu-cost" className="text-sage-600 underline-grow">
             Sacramento
+          </Link>
+          ,{" "}
+          <Link href="/san-jose/adu-cost" className="text-sage-600 underline-grow">
+            San Jose
           </Link>
           , and the other markets linked at the bottom — and see which band
           you are actually in.

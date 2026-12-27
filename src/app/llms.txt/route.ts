@@ -26,6 +26,16 @@ We currently serve California, Oregon, Washington, Colorado, Texas, and Arizona.
 - ${SITE_URL}/faq: ~30 answers on ADU costs, permits, financing, pre-approved plans, timelines, and process
 - ${SITE_URL}/about: Who we are, how the matching service works, and which licensing boards homeowners should check before hiring a builder
 
+## City ADU cost guides
+- ${SITE_URL}/los-angeles/adu-cost: Los Angeles ADU cost guide
+- ${SITE_URL}/san-diego/adu-cost: San Diego ADU cost guide
+- ${SITE_URL}/sacramento/adu-cost: Sacramento ADU cost guide
+- ${SITE_URL}/san-jose/adu-cost: San Jose / Bay Area ADU cost guide — public cost ranges, City preapproved plans, permit fees, and impact-fee rules
+- ${SITE_URL}/portland/adu-cost: Portland ADU cost guide
+- ${SITE_URL}/seattle/adu-cost: Seattle ADU cost guide
+- ${SITE_URL}/phoenix/adu-cost: Phoenix ADU cost guide
+- ${SITE_URL}/austin/adu-cost: Austin ADU cost guide
+
 ## State guides
 ${stateLines}
 

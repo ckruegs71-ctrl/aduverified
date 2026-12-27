@@ -183,7 +183,15 @@ export default function CostCalculatorPage() {
           >
             Los Angeles ADU cost guide
           </Link>
-          {" "}or browse our{" "}
+          {", "}
+          the{" "}
+          <Link
+            href="/san-jose/adu-cost"
+            className="text-sage-600 underline-grow font-medium"
+          >
+            San Jose ADU cost guide
+          </Link>
+          {", "}or browse our{" "}
           <Link href="/faq" className="text-sage-600 underline-grow font-medium">
             ADU FAQ
           </Link>

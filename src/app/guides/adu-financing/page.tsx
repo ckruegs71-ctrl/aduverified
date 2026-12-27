@@ -502,6 +502,10 @@ export default function AduFinancingGuidePage() {
             <Link href="/sacramento/adu-cost" className="text-sage-600 underline-grow">
               Sacramento
             </Link>
+            ,{" "}
+            <Link href="/san-jose/adu-cost" className="text-sage-600 underline-grow">
+              San Jose
+            </Link>
             , or whichever market you are actually in.
           </li>
           <li className="text-base leading-relaxed text-ink-soft">

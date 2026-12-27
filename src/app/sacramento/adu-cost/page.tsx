@@ -283,7 +283,8 @@ export default function SacramentoAduCostPage() {
         </Link>
         <p className="mt-6 text-sm text-ink-muted">
           See also our{" "}
-          <Link href="/tools/adu-cost-calculator" className="text-sage-600 underline-grow">free ADU cost calculator</Link>{" "}
+          <Link href="/tools/adu-cost-calculator" className="text-sage-600 underline-grow">free ADU cost calculator</Link>,{" "}
+          the <Link href="/san-jose/adu-cost" className="text-sage-600 underline-grow">San Jose ADU cost guide</Link>,{" "}
           or the <Link href="/california" className="text-sage-600 underline-grow">California ADU guide</Link>.
         </p>
       </div>

@@ -114,12 +114,13 @@ export function articleJsonLd(guide: GuideEntry) {
   };
 }
 
-export const CITY_COST_LINKS: { href: string; label: string }[] = [
-  { href: "/los-angeles/adu-cost", label: "Los Angeles" },
-  { href: "/san-diego/adu-cost", label: "San Diego" },
-  { href: "/sacramento/adu-cost", label: "Sacramento" },
-  { href: "/portland/adu-cost", label: "Portland" },
-  { href: "/seattle/adu-cost", label: "Seattle" },
-  { href: "/phoenix/adu-cost", label: "Phoenix" },
-  { href: "/austin/adu-cost", label: "Austin" },
+export const CITY_COST_LINKS: { href: string; label: string; state: string }[] = [
+  { href: "/los-angeles/adu-cost", label: "Los Angeles", state: "CA" },
+  { href: "/san-diego/adu-cost", label: "San Diego", state: "CA" },
+  { href: "/sacramento/adu-cost", label: "Sacramento", state: "CA" },
+  { href: "/san-jose/adu-cost", label: "San Jose", state: "CA" },
+  { href: "/portland/adu-cost", label: "Portland", state: "OR" },
+  { href: "/seattle/adu-cost", label: "Seattle", state: "WA" },
+  { href: "/phoenix/adu-cost", label: "Phoenix", state: "AZ" },
+  { href: "/austin/adu-cost", label: "Austin", state: "TX" },
 ];

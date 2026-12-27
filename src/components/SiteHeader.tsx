@@ -8,6 +8,7 @@ const CITY_GUIDES: { slug: string; label: string; state: string; href: string }[
   { slug: "los-angeles", label: "Los Angeles", state: "CA", href: "/los-angeles/adu-cost" },
   { slug: "san-diego", label: "San Diego", state: "CA", href: "/san-diego/adu-cost" },
   { slug: "sacramento", label: "Sacramento", state: "CA", href: "/sacramento/adu-cost" },
+  { slug: "san-jose", label: "San Jose", state: "CA", href: "/san-jose/adu-cost" },
   { slug: "portland", label: "Portland", state: "OR", href: "/portland/adu-cost" },
   { slug: "seattle", label: "Seattle", state: "WA", href: "/seattle/adu-cost" },
   { slug: "phoenix", label: "Phoenix", state: "AZ", href: "/phoenix/adu-cost" },

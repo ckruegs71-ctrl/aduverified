@@ -42,6 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${SITE_URL}/san-jose/adu-cost`,
+      lastModified: new Date("2026-12-23"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${SITE_URL}/portland/adu-cost`,
       lastModified: new Date("2026-06-14"),
       changeFrequency: "monthly",
