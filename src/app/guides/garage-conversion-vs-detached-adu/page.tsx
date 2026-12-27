@@ -202,8 +202,39 @@ export default function GarageVsDetachedGuidePage() {
         <h2 className="display-sm mb-4 text-2xl text-ink">Side by side</h2>
         <p className="mb-6 max-w-prose text-base leading-relaxed text-ink-soft">
           LA is the expensive reference because that is where our most detailed
-          public ranges live. Phoenix, Austin, Portland, Seattle, San Diego,
-          Sacramento, and San Jose each have their own page, and the{" "}
+          public ranges live.{" "}
+          <Link href="/phoenix/adu-cost" className="text-sage-600 underline-grow">
+            Phoenix
+          </Link>
+          ,{" "}
+          <Link href="/austin/adu-cost" className="text-sage-600 underline-grow">
+            Austin
+          </Link>
+          ,{" "}
+          <Link href="/portland/adu-cost" className="text-sage-600 underline-grow">
+            Portland
+          </Link>
+          ,{" "}
+          <Link href="/seattle/adu-cost" className="text-sage-600 underline-grow">
+            Seattle
+          </Link>
+          ,{" "}
+          <Link href="/san-diego/adu-cost" className="text-sage-600 underline-grow">
+            San Diego
+          </Link>
+          ,{" "}
+          <Link href="/los-angeles/adu-cost" className="text-sage-600 underline-grow">
+            Los Angeles
+          </Link>
+          ,{" "}
+          <Link href="/sacramento/adu-cost" className="text-sage-600 underline-grow">
+            Sacramento
+          </Link>
+          , and{" "}
+          <Link href="/san-jose/adu-cost" className="text-sage-600 underline-grow">
+            San Jose
+          </Link>{" "}
+          each have their own page, and the{" "}
           <Link href="/tools/adu-cost-calculator" className="text-sage-600 underline-grow">
             cost calculator
           </Link>{" "}

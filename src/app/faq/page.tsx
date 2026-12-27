@@ -4,6 +4,7 @@ import { ContentPage } from "@/components/ContentPage";
 import { GuideOptInCard } from "@/components/GuideOptInCard";
 import { JsonLd } from "@/components/JsonLd";
 import { FAQ_CATEGORIES, ALL_FAQS } from "@/lib/faqs";
+import { CITY_COST_LINKS } from "@/lib/guides";
 
 export const metadata: Metadata = {
   title: "ADU FAQ — Costs, Permits, Financing & Pre-Approved Plans",
@@ -66,6 +67,27 @@ export default function FaqPage() {
           </section>
         ))}
       </div>
+
+      <section className="mt-16 border-t border-rule pt-10" aria-labelledby="local-cost-guides">
+        <p className="kicker text-terracotta-600">Local cost guides</p>
+        <h2 id="local-cost-guides" className="display-sm mt-3 text-2xl text-ink">
+          City ADU cost, fees, and timelines
+        </h2>
+        <p className="mt-4 max-w-prose text-base leading-relaxed text-ink-soft">
+          Statewide ranges are a starting point. These city pages cover local
+          planning costs, permit and impact-fee notes, and typical timelines
+          for the markets homeowners ask about most.
+        </p>
+        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+          {CITY_COST_LINKS.map((city) => (
+            <li key={city.href}>
+              <Link href={city.href} className="text-sm font-medium text-sage-600 underline-grow">
+                {city.label} ADU cost
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <GuideOptInCard />
 

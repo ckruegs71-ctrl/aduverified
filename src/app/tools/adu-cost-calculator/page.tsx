@@ -181,17 +181,51 @@ export default function CostCalculatorPage() {
             href="/los-angeles/adu-cost"
             className="text-sage-600 underline-grow font-medium"
           >
-            Los Angeles ADU cost guide
+            Los Angeles
           </Link>
           {", "}
-          the{" "}
+          <Link
+            href="/san-diego/adu-cost"
+            className="text-sage-600 underline-grow font-medium"
+          >
+            San Diego
+          </Link>
+          {", "}
+          <Link
+            href="/phoenix/adu-cost"
+            className="text-sage-600 underline-grow font-medium"
+          >
+            Phoenix
+          </Link>
+          {", "}
+          <Link
+            href="/seattle/adu-cost"
+            className="text-sage-600 underline-grow font-medium"
+          >
+            Seattle
+          </Link>
+          {", "}
+          <Link
+            href="/portland/adu-cost"
+            className="text-sage-600 underline-grow font-medium"
+          >
+            Portland
+          </Link>
+          {", "}
+          <Link
+            href="/austin/adu-cost"
+            className="text-sage-600 underline-grow font-medium"
+          >
+            Austin
+          </Link>
+          {", "}or{" "}
           <Link
             href="/san-jose/adu-cost"
             className="text-sage-600 underline-grow font-medium"
           >
-            San Jose ADU cost guide
-          </Link>
-          {", "}or browse our{" "}
+            San Jose
+          </Link>{" "}
+          ADU cost guides, or browse our{" "}
           <Link href="/faq" className="text-sage-600 underline-grow font-medium">
             ADU FAQ
           </Link>

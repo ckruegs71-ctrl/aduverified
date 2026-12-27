@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CityCostRelatedLinks } from "@/components/CityCostRelatedLinks";
 import { ContentPage } from "@/components/ContentPage";
 import { JsonLd } from "@/components/JsonLd";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 const PAGE_PATH = "/phoenix/adu-cost";
-const LAST_REVIEWED = "2026-12-21";
+const LAST_REVIEWED = "2026-12-27";
 
 export const metadata: Metadata = {
-  title: "How Much Does a Casita / ADU Cost in Phoenix? (2026 Guide)",
+  title: "Phoenix ADU Cost 2026: Prices, Fees & Timeline",
   description:
-    "Detached casitas (ADUs) in Phoenix run $150K–$250K in 2026; garage conversions $80K–$150K. Arizona HB 2720 newly mandates ADUs across Phoenix metro. Full breakdown.",
+    "Phoenix casitas (ADUs) typically cost $150K–$250K in 2026; garage conversions $80K–$150K. Permit fees, HB 2720, timelines, and ROI for homeowners.",
   alternates: { canonical: PAGE_PATH },
   openGraph: {
-    title: "How Much Does a Casita / ADU Cost in Phoenix? (2026 Guide)",
+    title: "Phoenix ADU Cost 2026: Prices, Fees & Timeline",
     description:
-      "Phoenix casitas $150K–$250K, garage conversions $80K–$150K, premium up to $400K. Arizona HB 2720 newly mandates ADUs.",
+      "Phoenix casitas (ADUs) typically cost $150K–$250K in 2026; garage conversions $80K–$150K. Permit fees, HB 2720, timelines, and ROI.",
     url: `${SITE_URL}${PAGE_PATH}`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
@@ -36,7 +37,11 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What permit fees should I expect in Phoenix?",
-    a: "Phoenix ADU permits typically run $5,000–$15,000 all-in including plan check, building permit, electrical/plumbing/mechanical sub-permits, and impact fees. Plan check + building permit alone is usually $2,500–$5,500. Impact fees vary by location and can add $5,000–$10,000+ — verify with the City of Phoenix's Permit Fee Calculator.",
+    a: "Phoenix ADU permits typically run $5,000–$15,000 all-in, including plan check, the building permit, electrical/plumbing/mechanical sub-permits, and impact fees. Plan check plus the building permit alone is usually $2,500–$5,500. Verify the current total with the City of Phoenix before you lock a budget.",
+  },
+  {
+    q: "What impact fees should I budget for a Phoenix ADU?",
+    a: "Phoenix impact fees vary by location. On this guide's soft-cost stack they run $0–$10,000, and some neighborhoods land at $8,000–$10,000. Soft costs overall are $10,000–$25,000 on top of construction. Confirm the current impact-fee figure for your lot with the City of Phoenix.",
   },
   {
     q: "How much rent can a 1-bedroom casita in Phoenix get?",
@@ -93,7 +98,7 @@ export default function PhoenixAduCostPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How Much Does a Casita / ADU Cost in Phoenix? (2026 Guide)",
+    headline: "Phoenix ADU Cost 2026: Prices, Fees & Timeline",
     datePublished: "2026-06-14",
     dateModified: LAST_REVIEWED,
     author: { "@type": "Organization", name: "ADUVerified", url: SITE_URL },
@@ -242,7 +247,7 @@ export default function PhoenixAduCostPage() {
           <li><p className="text-ink font-medium">1. Choose stucco-frame over premium materials ($15K–$30K saved)</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">Stucco is the regional norm and dramatically cheaper than alternative exteriors.</p></li>
           <li><p className="text-ink font-medium">2. Pick a prefab/modular vendor</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">Phoenix has multiple Sun Belt prefab vendors — $110K–$220K all-in with faster timelines.</p></li>
           <li><p className="text-ink font-medium">3. Get 3+ written bids</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">Phoenix builder bids vary 25–40% for identical scopes — the spread is wider here than in California.</p></li>
-          <li><p className="text-ink font-medium">4. Consider garage conversion</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">$80K–$150K vs $150K+ new build. Phoenix garages tend to be in better condition than older Pacific Northwest garages, so reinforcement costs are usually modest.</p></li>
+          <li><p className="text-ink font-medium">4. Consider garage conversion</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">$80K–$150K vs $150K+ new build. Phoenix garages tend to be in better condition than older Pacific Northwest garages, so reinforcement costs are usually modest. Compare the tradeoffs in our <Link href="/guides/garage-conversion-vs-detached-adu" className="text-sage-600 underline-grow">garage conversion vs. detached ADU guide</Link>.</p></li>
         </ol>
       </section>
 
@@ -283,12 +288,13 @@ export default function PhoenixAduCostPage() {
           Get matched with up to 3 Phoenix casita builders
           <span aria-hidden>→</span>
         </Link>
-        <p className="mt-6 text-sm text-ink-muted">
-          See also our{" "}
-          <Link href="/tools/adu-cost-calculator" className="text-sage-600 underline-grow">free ADU cost calculator</Link>{" "}
-          or the <Link href="/arizona" className="text-sage-600 underline-grow">Arizona ADU guide</Link>.
-        </p>
       </div>
+
+      <CityCostRelatedLinks
+        cityName="Phoenix"
+        stateHref="/arizona"
+        stateName="Arizona"
+      />
 
       <section className="mt-14 border-t border-rule pt-10">
         <p className="kicker mb-4">Frequently asked</p>

@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CityCostRelatedLinks } from "@/components/CityCostRelatedLinks";
 import { ContentPage } from "@/components/ContentPage";
 import { JsonLd } from "@/components/JsonLd";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 const PAGE_PATH = "/seattle/adu-cost";
-const LAST_REVIEWED = "2026-12-21";
+const LAST_REVIEWED = "2026-12-27";
 
 export const metadata: Metadata = {
-  title: "How Much Does a DADU Cost in Seattle? (2026 ADU Guide)",
+  title: "Seattle ADU Cost 2026: DADU Prices & Fees",
   description:
-    "Detached ADUs (DADUs) in Seattle run $250K–$650K in 2026; garage conversions $90K–$180K. Seattle's ADUniverse pre-approved program, soft costs, ROI — fully cited.",
+    "Seattle DADUs typically cost $250K–$450K mid-range in 2026, up to $650K premium; garage conversions $90K–$180K. ADUniverse, permit fees, and ROI.",
   alternates: { canonical: PAGE_PATH },
   openGraph: {
-    title: "How Much Does a DADU Cost in Seattle? (2026 ADU Guide)",
+    title: "Seattle ADU Cost 2026: DADU Prices & Fees",
     description:
-      "Seattle DADUs $250K–$650K, garage conversions $90K–$180K. ADUniverse program saves 4–6 weeks of permitting. Full breakdown.",
+      "Seattle DADUs typically cost $250K–$450K mid-range in 2026, up to $650K premium; garage conversions $90K–$180K. ADUniverse, fees, and ROI.",
     url: `${SITE_URL}${PAGE_PATH}`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
@@ -29,6 +30,14 @@ const FAQS: { q: string; a: string }[] = [
   {
     q: "What's Seattle's ADUniverse program?",
     a: "ADUniverse is Seattle's pre-approved DADU plan program, offering a catalog of designs from local architects. Picking an ADUniverse plan cuts permitting from 6–12 weeks down to 2–6 weeks — and reduces design fees significantly (typically $5,000–$15,000 saved on architecture). Plans cover a range of styles and sizes within Seattle's DADU rules.",
+  },
+  {
+    q: "What permit fees should I expect for a Seattle DADU?",
+    a: "Seattle soft costs on a typical DADU run $18,000–$40,000. SDCI plan check plus the building permit is listed at $8,000–$18,000, and trade permits for electrical, plumbing, and mechanical work add $1,500–$4,000. ADUniverse pre-approved plans can shorten review, but they do not erase SDCI fees. Confirm the current SDCI fee estimate for your lot.",
+  },
+  {
+    q: "Does Seattle charge impact fees on a DADU?",
+    a: "This guide does not publish a single citywide Seattle impact-fee total. Budget SDCI plan check and permit fees of $8,000–$18,000, plus utility hookups with Seattle City Light and Seattle Public Utilities at $0–$10,000. Long sewer laterals, panel upgrades, and tree protection can add more. Ask SDCI and the utilities for the charges that apply to your address.",
   },
   {
     q: "What's the difference between an ADU and a DADU in Seattle?",
@@ -93,7 +102,7 @@ export default function SeattleAduCostPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How Much Does a DADU Cost in Seattle? (2026 ADU Guide)",
+    headline: "Seattle ADU Cost 2026: DADU Prices & Fees",
     datePublished: "2026-06-14",
     dateModified: LAST_REVIEWED,
     author: { "@type": "Organization", name: "ADUVerified", url: SITE_URL },
@@ -235,7 +244,7 @@ export default function SeattleAduCostPage() {
         <h2 className="display-sm text-2xl text-ink mb-4">How to lower the cost</h2>
         <ol className="space-y-5 max-w-prose">
           <li><p className="text-ink font-medium">1. Use an ADUniverse pre-approved plan ($10K–$20K + 4–6 weeks saved)</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">Highest-leverage Seattle move. Pick from the catalog and skip custom architecture.</p></li>
-          <li><p className="text-ink font-medium">2. Consider basement or garage conversion</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">$90K–$240K vs $250K+ for new DADU. Big caveat: older Seattle homes often need significant work to make basements code-compliant.</p></li>
+          <li><p className="text-ink font-medium">2. Consider basement or garage conversion</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">$90K–$240K vs $250K+ for new DADU. Big caveat: older Seattle homes often need significant work to make basements code-compliant. Compare conversion vs. new construction in our <Link href="/guides/garage-conversion-vs-detached-adu" className="text-sage-600 underline-grow">garage conversion vs. detached ADU guide</Link>.</p></li>
           <li><p className="text-ink font-medium">3. Get 3+ written bids</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">Seattle builder bids vary 20–40% for identical scopes.</p></li>
           <li><p className="text-ink font-medium">4. Keep finishes mid-grade, not premium</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">Premium finishes add 15–20% to hard cost but rarely add proportional rent.</p></li>
         </ol>
@@ -278,12 +287,13 @@ export default function SeattleAduCostPage() {
           Get matched with up to 3 Seattle DADU builders
           <span aria-hidden>→</span>
         </Link>
-        <p className="mt-6 text-sm text-ink-muted">
-          See also our{" "}
-          <Link href="/tools/adu-cost-calculator" className="text-sage-600 underline-grow">free ADU cost calculator</Link>{" "}
-          or the <Link href="/washington" className="text-sage-600 underline-grow">Washington ADU guide</Link>.
-        </p>
       </div>
+
+      <CityCostRelatedLinks
+        cityName="Seattle"
+        stateHref="/washington"
+        stateName="Washington"
+      />
 
       <section className="mt-14 border-t border-rule pt-10">
         <p className="kicker mb-4">Frequently asked</p>
