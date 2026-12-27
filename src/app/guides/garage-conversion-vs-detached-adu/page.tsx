@@ -10,6 +10,7 @@ import {
   InlineGuideCta,
   RelatedGuides,
 } from "@/components/GuideParts";
+import { GuideOptInCard } from "@/components/GuideOptInCard";
 import { JsonLd } from "@/components/JsonLd";
 import {
   GUIDES_REVIEWED,
@@ -523,6 +524,8 @@ export default function GarageVsDetachedGuidePage() {
         sources={SOURCES}
         note={`Last reviewed: ${GUIDES_REVIEWED}. Cost bands are 2026 planning ranges from our Los Angeles guide, not quotes. Payback inputs in the illustration are placeholders. Replace them with your bids, a rent you can support, an insurance quote, and your county tax rate.`}
       />
+
+      <GuideOptInCard />
 
       <GuideBottomCta
         guide={guide.slug}
