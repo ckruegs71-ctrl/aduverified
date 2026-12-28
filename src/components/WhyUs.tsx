@@ -28,8 +28,8 @@ const REASONS = [
 export function WhyUs() {
   return (
     <section className="bg-paper-soft border-y border-rule">
-      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+      <div className="px-6 py-24 lg:px-0 lg:py-32">
+        <div className="grid gap-12 xl:grid-cols-[1fr_1.5fr] xl:gap-20">
           <div>
             <p className="kicker">№ 03 — Editor&apos;s Note</p>
             <h2 className="display mt-3 text-[clamp(2rem,4.5vw,3.25rem)]">

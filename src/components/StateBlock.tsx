@@ -4,8 +4,8 @@ import { STATES } from "@/lib/states";
 export function StateBlocks() {
   return (
     <section id="states" className="bg-paper">
-      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
-        <div className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20 items-end">
+      <div className="px-6 py-24 lg:px-0 lg:py-32">
+        <div className="grid gap-12 xl:grid-cols-[1fr_2fr] xl:gap-20 items-end">
           <div>
             <p className="kicker">№ 04 — Coverage</p>
             <h2 className="display mt-3 text-[clamp(2rem,4.5vw,3.25rem)]">
@@ -19,7 +19,7 @@ export function StateBlocks() {
           </p>
         </div>
 
-        <div className="mt-16 grid gap-px bg-rule md:grid-cols-2 lg:grid-cols-3 border border-rule">
+        <div className="mt-16 grid gap-px bg-rule md:grid-cols-2 border border-rule">
           {STATES.map((s, idx) => (
             <article
               key={s.code}
