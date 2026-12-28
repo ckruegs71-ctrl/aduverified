@@ -110,6 +110,7 @@ export default function CostCalculatorPage() {
         { label: "Cost calculator", href: PAGE_PATH },
       ]}
       lastReviewed={LAST_REVIEWED}
+      sponsorSidebar={false}
     >
       {/* The interactive calculator */}
       <CostCalculator />

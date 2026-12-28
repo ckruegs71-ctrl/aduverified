@@ -342,6 +342,56 @@ export async function sendBuilderLeadNotification(
   await sendEmail(builder.email, subject, html);
 }
 
+export interface SponsorInquiryEmailPayload {
+  contact_name: string;
+  email: string;
+  company_name: string;
+  website: string | null;
+  business_category: string;
+  target_markets: string | null;
+  preferred_placements: string[];
+  monthly_budget: string | null;
+  campaign_notes: string | null;
+  ip_address?: string | null;
+  referrer_url?: string | null;
+}
+
+export async function sendSponsorInquiryNotification(
+  inquiry: SponsorInquiryEmailPayload,
+): Promise<void> {
+  const subject = `ADUVerified sponsor inquiry — ${inquiry.company_name}`;
+  const websiteHtml = inquiry.website
+    ? `<a href="${escapeHtml(inquiry.website)}">${escapeHtml(inquiry.website)}</a>`
+    : "—";
+  const html = `
+    <h2 style="margin:0 0 8px;font-family:Georgia,serif;color:#1a1714;">New sponsor inquiry</h2>
+    <p style="margin:0 0 8px;color:#555;font-size:14px;">
+      Someone submitted the ${escapeHtml(SITE_NAME)} advertise form.
+    </p>
+    <h3 ${H3}>Contact</h3>
+    <table ${TABLE}>
+      ${textRow("Name", inquiry.contact_name)}
+      ${htmlRow("Email", `<a href="mailto:${escapeHtml(inquiry.email)}">${escapeHtml(inquiry.email)}</a>`)}
+      ${textRow("Company", inquiry.company_name)}
+      ${htmlRow("Website", websiteHtml)}
+      ${textRow("Business category", inquiry.business_category)}
+    </table>
+    <h3 ${H3}>Campaign</h3>
+    <table ${TABLE}>
+      ${textRow("Target states / metros", inquiry.target_markets)}
+      ${textRow("Preferred placement", inquiry.preferred_placements.join(", ") || null)}
+      ${textRow("Estimated monthly budget", inquiry.monthly_budget)}
+      ${textRow("Campaign notes", inquiry.campaign_notes)}
+    </table>
+    <h3 ${H3}>Attribution</h3>
+    <table ${TABLE}>
+      ${textRow("IP address", inquiry.ip_address ?? null)}
+      ${textRow("Referrer URL", inquiry.referrer_url ?? null)}
+    </table>
+  `;
+  await sendEmail(ADMIN_EMAIL, subject, html);
+}
+
 export async function sendLeadAutoresponder(lead: LeadEmailPayload): Promise<void> {
   const subject = `Thanks ${lead.first_name} — we received your ADU inquiry`;
   const html = `

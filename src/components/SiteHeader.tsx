@@ -104,6 +104,9 @@ export function SiteHeader() {
             <Link href="/about" className="text-sm font-medium text-ink-soft hover:text-ink underline-grow">
               About
             </Link>
+            <Link href="/advertise" className="text-sm font-medium text-ink-soft hover:text-ink underline-grow">
+              Advertise
+            </Link>
           </nav>
 
           {/* CTA + mobile toggle */}
@@ -145,6 +148,7 @@ export function SiteHeader() {
             <MobileLink href="/tools/adu-cost-calculator" onNavigate={() => setMobileOpen(false)}>Cost calculator</MobileLink>
             <MobileLink href="/faq" onNavigate={() => setMobileOpen(false)}>FAQ</MobileLink>
             <MobileLink href="/about" onNavigate={() => setMobileOpen(false)}>About</MobileLink>
+            <MobileLink href="/advertise" onNavigate={() => setMobileOpen(false)}>Advertise</MobileLink>
             <div className="pt-2">
               <p className="kicker px-3 pb-1">City cost guides</p>
               {CITY_GUIDES.map((c) => (

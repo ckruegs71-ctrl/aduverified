@@ -96,7 +96,12 @@ export default function AboutPage() {
             <Link href="/disclosures" className="text-sage-600 underline-grow">
               disclosures
             </Link>{" "}
-            for the full picture.
+            for the full picture. Builders, manufacturers, lenders, and
+            home-service companies can also{" "}
+            <Link href="/advertise" className="text-sage-600 underline-grow">
+              advertise with us
+            </Link>
+            .
           </p>
         </section>
 

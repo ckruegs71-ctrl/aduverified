@@ -3,6 +3,7 @@ import { Hanken_Grotesk, Newsreader, JetBrains_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { SiteSponsorBanner } from "@/components/SiteSponsorBanner";
 import { UtmCapture } from "@/components/UtmCapture";
 import "./globals.css";
 
@@ -136,6 +137,7 @@ export default function RootLayout({
         <div id="main-content" className="flex flex-1 flex-col">
           {children}
         </div>
+        <SiteSponsorBanner />
         <Footer />
         <JsonLd data={localBusinessJsonLd} />
       </body>

@@ -32,6 +32,7 @@ export function Footer() {
               { href: "/tools/adu-cost-calculator", label: "Cost calculator" },
               { href: "/about", label: "About us" },
               { href: "/faq", label: "FAQ" },
+              { href: "/advertise", label: "Advertise with us" },
               { href: "/#lead-form", label: "Get matched" },
             ]}
           />
