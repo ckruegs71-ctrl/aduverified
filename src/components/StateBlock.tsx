@@ -4,7 +4,7 @@ import { STATES } from "@/lib/states";
 export function StateBlocks() {
   return (
     <section id="states" className="bg-paper">
-      <div className="px-6 py-24 lg:px-0 lg:py-32">
+      <div className="px-6 py-24 sm:px-8 lg:px-10 lg:py-32">
         <div className="grid gap-12 xl:grid-cols-[1fr_2fr] xl:gap-20 items-end">
           <div>
             <p className="kicker">№ 04 — Coverage</p>

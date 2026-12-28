@@ -22,7 +22,7 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <section id="how-it-works" className="bg-paper">
-      <div className="px-6 py-24 lg:px-0 lg:py-32">
+      <div className="px-6 py-24 sm:px-8 lg:px-10 lg:py-32">
         <SectionHeader
           kicker="№ 02 — Process"
           title="How it works"

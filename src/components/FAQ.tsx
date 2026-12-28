@@ -20,7 +20,7 @@ export function FAQ() {
 
   return (
     <section id="faq" className="bg-paper">
-      <div className="px-6 py-24 lg:px-0 lg:py-32">
+      <div className="px-6 py-24 sm:px-8 lg:px-10 lg:py-32">
         <div className="grid gap-12 xl:grid-cols-[1fr_2fr] xl:gap-20">
           <div className="xl:sticky xl:top-24 xl:self-start">
             <p className="kicker">№ 06 — Reader Questions</p>

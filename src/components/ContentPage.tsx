@@ -90,15 +90,23 @@ export function ContentPage({
     </>
   );
 
+  const contentShell = (
+    <div
+      className={`mx-auto px-6 py-14 sm:px-8 lg:px-10 lg:py-20 ${
+        width === "wide" ? "max-w-7xl" : "max-w-4xl"
+      }`}
+    >
+      {body}
+    </div>
+  );
+
   return (
     <main className="flex-1 bg-paper">
-      <div
-        className={`mx-auto px-6 py-14 lg:px-10 lg:py-20 ${
-          showSidebar || width === "wide" ? "max-w-7xl" : "max-w-4xl"
-        }`}
-      >
-        {showSidebar ? <SponsorSidebarLayout>{body}</SponsorSidebarLayout> : body}
-      </div>
+      {showSidebar ? (
+        <SponsorSidebarLayout contentWidth={width}>{contentShell}</SponsorSidebarLayout>
+      ) : (
+        contentShell
+      )}
 
       <JsonLd data={breadcrumbJsonLd} />
     </main>
