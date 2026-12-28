@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BUDGET_OPTIONS,
   BUSINESS_CATEGORIES,
@@ -40,6 +40,13 @@ export function AdvertiseForm() {
   const [data, setData] = useState<FormState>(INITIAL);
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const successRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (status === "success") {
+      successRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [status]);
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setData((d) => ({ ...d, [key]: value }));
@@ -85,7 +92,7 @@ export function AdvertiseForm() {
 
   if (status === "success") {
     return (
-      <div className="border border-rule bg-paper-card px-6 py-10 text-center">
+      <div ref={successRef} className="border border-rule bg-paper-card px-6 py-10 text-center">
         <p className="kicker">Inquiry received</p>
         <h2 className="display-sm mt-3 text-2xl text-ink">Thanks — we will follow up shortly.</h2>
         <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-ink-soft">

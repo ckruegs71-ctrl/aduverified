@@ -74,7 +74,10 @@ export default function AdvertisePage() {
           <h2 className="display-sm text-xl text-ink mb-4">Available placements</h2>
           <div className="grid gap-px bg-rule border border-rule sm:grid-cols-2">
             {PLACEMENT_OPTIONS.map((name) => (
-              <div key={name} className="bg-paper-card p-6">
+              <div
+                key={name}
+                className={`bg-paper-card p-6 ${name === "Full Package" ? "sm:col-span-2" : ""}`}
+              >
                 <p className="kicker">{name}</p>
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft">
                   {PLACEMENT_COPY[name]}

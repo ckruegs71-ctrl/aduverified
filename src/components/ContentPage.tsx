@@ -98,9 +98,10 @@ export function ContentPage({
         }`}
       >
         {showSidebar ? (
-          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:items-start lg:gap-12 xl:gap-16">
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:gap-12 xl:gap-16">
             <div className="min-w-0">{body}</div>
-            <aside className="mt-14 lg:mt-0" aria-label="Sponsors">
+            {/* Stretch the column to the article height so the inner rail can stick. */}
+            <aside className="mt-14 lg:mt-0 lg:self-stretch" aria-label="Sponsors">
               <div className="lg:sticky lg:top-24">
                 <SponsorSidebar />
               </div>
