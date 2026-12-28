@@ -51,6 +51,7 @@ export default function GuidesPage() {
   return (
     <ContentPage
       width="wide"
+      sponsorSidebar
       kicker="Guides"
       title={
         <>
@@ -61,14 +62,16 @@ export default function GuidesPage() {
       crumbs={[{ label: "Guides", href: PAGE_PATH }]}
       lastReviewed={GUIDES_REVIEWED}
     >
-      <div className="grid gap-px bg-rule border border-rule md:grid-cols-3">
+      <div className="grid gap-px bg-rule border border-rule md:grid-cols-2">
         {GUIDES.map((g, idx) => (
           <GuideCta
             key={g.slug}
             href={g.href}
             location="hub_card"
             guide={g.slug}
-            className="group flex h-full flex-col bg-paper-card p-7 transition-colors duration-300 hover:bg-paper-soft lg:p-8"
+            className={`group flex h-full flex-col bg-paper-card p-7 transition-colors duration-300 hover:bg-paper-soft lg:p-8 ${
+              idx === GUIDES.length - 1 ? "md:col-span-2" : ""
+            }`}
           >
             <div className="flex items-start justify-between gap-4">
               <span className="kicker">{g.category}</span>

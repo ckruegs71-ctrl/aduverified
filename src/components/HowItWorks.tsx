@@ -22,16 +22,16 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <section id="how-it-works" className="bg-paper">
-      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
+      <div className="px-6 py-24 lg:px-0 lg:py-32">
         <SectionHeader
           kicker="№ 02 — Process"
           title="How it works"
           subtitle="We're a matching service, not a marketplace. You stay in the driver's seat the whole way."
         />
 
-        <ol className="mt-16 grid gap-y-12 lg:gap-y-0 lg:grid-cols-3 lg:gap-x-12 relative">
+        <ol className="mt-16 grid gap-y-12 xl:gap-y-0 xl:grid-cols-3 xl:gap-x-12 relative">
           {/* Horizontal line connecting the step numbers on desktop */}
-          <div className="hidden lg:block absolute top-7 left-[8%] right-[8%] h-px bg-rule" />
+          <div className="hidden xl:block absolute top-7 left-[8%] right-[8%] h-px bg-rule" />
 
           {STEPS.map((s) => (
             <li key={s.n} className="relative">

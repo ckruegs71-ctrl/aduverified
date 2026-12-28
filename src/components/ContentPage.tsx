@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { SponsorSidebar } from "@/components/SponsorCard";
+import { SponsorSidebarLayout } from "@/components/SponsorSidebarLayout";
 
 export interface Crumb {
   label: string;
@@ -32,13 +32,13 @@ export function ContentPage({
   width?: "narrow" | "wide";
   titleClassName?: string;
   /**
-   * Sticky sponsor rail on desktop. Defaults on for narrow editorial pages
-   * and off for wide hubs so card grids stay full-width.
+   * Sticky sponsor rail on desktop. Defaults on for editorial pages.
+   * Wide hubs can keep the rail; pass false to opt out (advertise, calculator).
    */
   sponsorSidebar?: boolean;
   children: React.ReactNode;
 }) {
-  const showSidebar = sponsorSidebar ?? width === "narrow";
+  const showSidebar = sponsorSidebar ?? true;
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -97,19 +97,7 @@ export function ContentPage({
           showSidebar || width === "wide" ? "max-w-7xl" : "max-w-4xl"
         }`}
       >
-        {showSidebar ? (
-          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:gap-12 xl:gap-16">
-            <div className="min-w-0">{body}</div>
-            {/* Stretch the column to the article height so the inner rail can stick. */}
-            <aside className="mt-14 lg:mt-0 lg:self-stretch" aria-label="Sponsors">
-              <div className="lg:sticky lg:top-24">
-                <SponsorSidebar />
-              </div>
-            </aside>
-          </div>
-        ) : (
-          body
-        )}
+        {showSidebar ? <SponsorSidebarLayout>{body}</SponsorSidebarLayout> : body}
       </div>
 
       <JsonLd data={breadcrumbJsonLd} />

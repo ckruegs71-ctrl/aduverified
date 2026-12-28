@@ -312,7 +312,7 @@ export function LeadForm() {
 function FormShell({ children }: { children: React.ReactNode }) {
   return (
     <section id="lead-form" className="bg-paper-soft border-y border-rule">
-      <div className="mx-auto max-w-4xl px-6 py-24 lg:px-10 lg:py-32">
+      <div className="mx-auto max-w-4xl px-6 py-24 lg:px-0 lg:py-32">
         <div className="max-w-2xl">
           <p className="kicker">№ 05 — Inquiry</p>
           <h2 className="display mt-3 text-[clamp(2rem,4.5vw,3.25rem)]">

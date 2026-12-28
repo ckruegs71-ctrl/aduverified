@@ -80,7 +80,7 @@ export function SponsorCard({
   return (
     <aside
       aria-label={`${sponsor.label}: ${sponsor.name}`}
-      className="border border-rule bg-paper-card p-5"
+      className="border border-rule bg-paper-card p-4"
     >
       <div className="flex items-center justify-between gap-3">
         <span className="inline-flex items-center border border-sage-600/30 bg-sage-50 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-sage-700">
@@ -88,17 +88,17 @@ export function SponsorCard({
         </span>
         <span className="font-mono text-[10px] tracking-widest text-ink-faint">Ad</span>
       </div>
-      <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+      <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
         {sponsor.name}
       </p>
       <p className="display-sm mt-2 text-lg leading-snug text-ink">{sponsor.headline}</p>
-      <p className="mt-3 text-sm leading-relaxed text-ink-soft">{sponsor.description}</p>
+      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{sponsor.description}</p>
       <a
         href={href}
         target={target}
         rel={rel}
         onClick={() => trackSponsorClick(sponsor, placement)}
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 text-sm font-medium tracking-wide text-paper transition hover:bg-sage-700"
+        className="mt-4 inline-flex w-full items-center justify-center gap-2 bg-ink px-4 py-2.5 text-sm font-medium tracking-wide text-paper transition hover:bg-sage-700"
       >
         {sponsor.cta}
         <span aria-hidden>→</span>
@@ -140,15 +140,15 @@ export function SponsorPreviewCard({
   return (
     <aside
       aria-label={preview.kicker}
-      className="border border-dashed border-rule bg-paper-soft p-5"
+      className="border border-dashed border-rule bg-paper-soft p-4"
     >
       <p className="kicker">{preview.kicker}</p>
-      <p className="display-sm mt-3 text-lg leading-snug text-ink">{preview.headline}</p>
-      <p className="mt-3 text-sm leading-relaxed text-ink-soft">{preview.description}</p>
+      <p className="display-sm mt-2 text-lg leading-snug text-ink">{preview.headline}</p>
+      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{preview.description}</p>
       <Link
         href={preview.href}
         onClick={() => trackAdvertiseClick(location)}
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 border border-ink px-4 py-2.5 text-sm font-medium tracking-wide text-ink transition hover:bg-ink hover:text-paper"
+        className="mt-4 inline-flex w-full items-center justify-center gap-2 border border-ink px-4 py-2.5 text-sm font-medium tracking-wide text-ink transition hover:bg-ink hover:text-paper"
       >
         {preview.cta}
         <span aria-hidden>→</span>
@@ -160,7 +160,7 @@ export function SponsorPreviewCard({
 export function SponsorSidebar() {
   const sponsor = getSponsorForPlacement("sidebar");
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3">
       {sponsor ? <SponsorCard variant="sidebar" placement="sidebar" /> : null}
       <SponsorPreviewCard variant="sidebar" />
     </div>
