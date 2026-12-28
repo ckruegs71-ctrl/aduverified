@@ -25,6 +25,7 @@ We currently serve California, Oregon, Washington, Colorado, Texas, and Arizona.
 - ${SITE_URL}/guides/garage-conversion-vs-detached-adu: Garage conversion vs. detached ADU — cost drivers, slab/sewer/panel surprises, rental payback formula, quote checklist.
 - ${SITE_URL}/faq: ~30 answers on ADU costs, permits, financing, pre-approved plans, timelines, and process
 - ${SITE_URL}/about: Who we are, how the matching service works, and which licensing boards homeowners should check before hiring a builder
+- ${SITE_URL}/advertise: Sponsor inquiry page for ADU builders, manufacturers, lenders, and home-service pros. Placement types only — no public rate card.
 
 ## City ADU cost guides
 - ${SITE_URL}/los-angeles/adu-cost: Los Angeles ADU cost guide

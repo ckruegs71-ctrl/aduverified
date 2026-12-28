@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { SponsorSidebar } from "@/components/SponsorCard";
 
 export interface Crumb {
   label: string;
@@ -19,6 +20,7 @@ export function ContentPage({
   lastReviewed,
   width = "narrow",
   titleClassName,
+  sponsorSidebar,
   children,
 }: {
   kicker: string;
@@ -29,8 +31,15 @@ export function ContentPage({
   /** Narrow keeps long-form articles readable. Wide is for hub grids. */
   width?: "narrow" | "wide";
   titleClassName?: string;
+  /**
+   * Sticky sponsor rail on desktop. Defaults on for narrow editorial pages
+   * and off for wide hubs so card grids stay full-width.
+   */
+  sponsorSidebar?: boolean;
   children: React.ReactNode;
 }) {
+  const showSidebar = sponsorSidebar ?? width === "narrow";
+
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -42,47 +51,64 @@ export function ContentPage({
     })),
   };
 
+  const body = (
+    <>
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="font-mono text-xs text-ink-muted">
+        <ol className="flex flex-wrap items-center gap-2">
+          <li><Link href="/" className="hover:text-sage-700">Home</Link></li>
+          {crumbs.map((c, i) => (
+            <li key={`${c.href}-${i}`} className="flex items-center gap-2">
+              <span aria-hidden>/</span>
+              {i === crumbs.length - 1 ? (
+                <span className="text-ink" aria-current="page">{c.label}</span>
+              ) : (
+                <Link href={c.href} className="hover:text-sage-700">{c.label}</Link>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <p className="kicker mt-8">{kicker}</p>
+      <h1
+        className={
+          titleClassName ?? "display mt-3 text-[clamp(2.25rem,5vw,3.75rem)]"
+        }
+      >
+        {title}
+      </h1>
+      {intro ? (
+        <p className="mt-5 text-lg text-ink-soft leading-relaxed max-w-2xl">{intro}</p>
+      ) : null}
+      {lastReviewed ? (
+        <p className="mt-4 font-mono text-xs text-ink-muted">Last reviewed: {lastReviewed}</p>
+      ) : null}
+      <div className="rule mt-8 mb-10" />
+
+      {children}
+    </>
+  );
+
   return (
     <main className="flex-1 bg-paper">
       <div
         className={`mx-auto px-6 py-14 lg:px-10 lg:py-20 ${
-          width === "wide" ? "max-w-7xl" : "max-w-4xl"
+          showSidebar || width === "wide" ? "max-w-7xl" : "max-w-4xl"
         }`}
       >
-        {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="font-mono text-xs text-ink-muted">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li><Link href="/" className="hover:text-sage-700">Home</Link></li>
-            {crumbs.map((c, i) => (
-              <li key={`${c.href}-${i}`} className="flex items-center gap-2">
-                <span aria-hidden>/</span>
-                {i === crumbs.length - 1 ? (
-                  <span className="text-ink" aria-current="page">{c.label}</span>
-                ) : (
-                  <Link href={c.href} className="hover:text-sage-700">{c.label}</Link>
-                )}
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <p className="kicker mt-8">{kicker}</p>
-        <h1
-          className={
-            titleClassName ?? "display mt-3 text-[clamp(2.25rem,5vw,3.75rem)]"
-          }
-        >
-          {title}
-        </h1>
-        {intro ? (
-          <p className="mt-5 text-lg text-ink-soft leading-relaxed max-w-2xl">{intro}</p>
-        ) : null}
-        {lastReviewed ? (
-          <p className="mt-4 font-mono text-xs text-ink-muted">Last reviewed: {lastReviewed}</p>
-        ) : null}
-        <div className="rule mt-8 mb-10" />
-
-        {children}
+        {showSidebar ? (
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:items-start lg:gap-12 xl:gap-16">
+            <div className="min-w-0">{body}</div>
+            <aside className="mt-14 lg:mt-0" aria-label="Sponsors">
+              <div className="lg:sticky lg:top-24">
+                <SponsorSidebar />
+              </div>
+            </aside>
+          </div>
+        ) : (
+          body
+        )}
       </div>
 
       <JsonLd data={breadcrumbJsonLd} />
