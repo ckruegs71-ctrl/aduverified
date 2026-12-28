@@ -8,7 +8,7 @@ const POINTS = [
 export function TrustBar() {
   return (
     <section className="border-y border-rule bg-paper-soft">
-      <div className="px-6 py-12 lg:px-0">
+      <div className="px-6 py-12 sm:px-8 lg:px-10">
         <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
           {POINTS.map((p) => (
             <div key={p.label} className="flex flex-col">
