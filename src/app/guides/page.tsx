@@ -171,6 +171,18 @@ export default function GuidesPage() {
         >
           Standard Plan Program guide
         </Link>
+        , a{" "}
+        <Link href="/los-angeles/adu-permit-process" className="text-sage-600 underline-grow">
+          permit-process guide
+        </Link>
+        , a{" "}
+        <Link href="/los-angeles/legalize-unpermitted-adu" className="text-sage-600 underline-grow">
+          guide to legalizing an unpermitted ADU
+        </Link>
+        , and a{" "}
+        <Link href="/los-angeles/which-jurisdiction" className="text-sage-600 underline-grow">
+          guide to which LA-area rules apply
+        </Link>
         .
       </p>
 

@@ -37,7 +37,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Are ADU impact fees waived for smaller units in San Diego?",
-    a: "Yes — under California's 2026 HCD rules, ADUs under 750 square feet are exempt from local impact fees and most utility connection charges throughout San Diego. ADUs under 500 square feet skip school fees too. Combined, these waivers save $5,000–$15,000 versus building over 750 sqft.",
+    a: "In California, an ADU with 750 square feet of interior livable space or less cannot be charged an impact fee. Connection fees and capacity charges are not impact fees. School fees can apply above 500 square feet. The $5,000–$15,000 figure on this page is a planning range, not a San Diego fee quote.",
   },
   {
     q: "How much rent can a 1-bedroom ADU in San Diego get?",
@@ -70,7 +70,7 @@ const SOURCES: { label: string; url: string; note: string }[] = [
   {
     label: "California HCD — 2026 ADU Handbook",
     url: "https://www.hcd.ca.gov/building-standards/adu/handbook",
-    note: "Statewide fee-waiver rules (under 750 sqft) effective 2026.",
+    note: "Impact-fee exemption at 750 square feet of interior livable space or less. Connection charges are separate.",
   },
   {
     label: "Apartment List — San Diego Rent Report",
@@ -175,8 +175,7 @@ export default function SanDiegoAduCostPage() {
           utility connections) rather than re-auditing the architecture.
         </p>
         <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-4">
-          Stacked with the <strong>2026 HCD impact-fee waiver</strong> for ADUs under 750 sqft — no local impact fees,
-          no school facility fees under 500 sqft — typical PRADU homeowners save{" "}
+          Stacked with the <strong>California impact-fee exemption</strong> for an ADU with 750 square feet of interior livable space or less — school fees can still apply above 500 square feet — typical PRADU homeowners save{" "}
           <strong>$8,000–$15,000</strong> on design + plan-check and another{" "}
           <strong>$5,000–$15,000</strong> on fees. Total potential savings: <strong>$13K–$30K</strong> + 2–3 months off
           your timeline.
@@ -220,8 +219,8 @@ export default function SanDiegoAduCostPage() {
           </div>
         </div>
         <p className="mt-6 text-sm text-ink-muted leading-relaxed max-w-prose">
-          ADUs <strong>under 750 sqft</strong> skip most impact and utility connection fees under 2026 California rules.
-          Under 500 sqft, school fees go away too. This is why &ldquo;build smaller&rdquo; is so often the math-optimal call.
+          An ADU with <strong>750 square feet of interior livable space or less</strong> is exempt from impact fees.
+          Connection fees and capacity charges are not impact fees. School fees can apply above 500 square feet.
         </p>
       </section>
 
@@ -253,8 +252,8 @@ export default function SanDiegoAduCostPage() {
             <p className="mt-1 text-sm text-ink-soft leading-relaxed">Skip custom architecture, skip full plan check. The single highest-leverage move available.</p>
           </li>
           <li>
-            <p className="text-ink font-medium">2. Stay under 750 sqft ($5K–$15K in fees saved)</p>
-            <p className="mt-1 text-sm text-ink-soft leading-relaxed">2026 California rules waive impact fees and most utility connections under 750 sqft; school fees go away under 500.</p>
+            <p className="text-ink font-medium">2. Stay at 750 sq ft of interior livable space or less</p>
+            <p className="mt-1 text-sm text-ink-soft leading-relaxed">California bars impact fees at that size. Connection charges are a separate rule. School fees can apply above 500 square feet.</p>
           </li>
           <li>
             <p className="text-ink font-medium">3. Get 3+ written bids</p>

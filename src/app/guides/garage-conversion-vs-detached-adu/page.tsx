@@ -128,7 +128,7 @@ const SOURCES: { label: string; url: string; note: string }[] = [
   },
   {
     label: "LA Department of Building and Safety — ADU Standard Plan Program",
-    url: "https://dbs.lacity.gov/adu/approved-standard-plans",
+    url: "https://dbs.lacity.gov/standard-plans-page-filtered",
     note: "Pre-approved detached (and other) designs. A catalog plan still needs a site-specific submittal.",
   },
   {

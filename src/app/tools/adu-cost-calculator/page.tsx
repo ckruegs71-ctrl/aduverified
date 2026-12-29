@@ -36,8 +36,8 @@ const FAQS: { q: string; a: string }[] = [
     a: "Construction labor is the biggest driver. California — especially LA and the Bay Area — has the highest labor costs in the country, partly because of strong union markets and high cost of living. Arizona and Texas typically run 20–30% lower per square foot for comparable builds. Permit fees, school fees, and impact fees also vary widely by state and city.",
   },
   {
-    q: "Why does staying under 750 sqft save money?",
-    a: "Under California's 2026 HCD rules, ADUs under 750 square feet are exempt from most local impact fees, water/sewer connection charges, and capacity fees. Units under 500 sqft are also exempt from school impact fees. These waivers can save $5,000–$15,000. Most western states have similar fee-reduction tiers for smaller ADUs.",
+    q: "Why does staying at 750 sq ft or less save money?",
+    a: "In California, an ADU with 750 square feet of interior livable space or less cannot be charged an impact fee. Connection fees and capacity charges are not impact fees, so that size line does not waive them. School fees can apply above 500 square feet. The $5,000–$15,000 figure on this page is a planning range for impact fees above 750 square feet, not a quote.",
   },
   {
     q: "Is this calculator updated for 2026?",
@@ -51,14 +51,19 @@ const FAQS: { q: string; a: string }[] = [
 
 const SOURCES: { label: string; url: string; note: string }[] = [
   {
-    label: "LA Department of Building and Safety — ADU Standard Plan Program",
-    url: "https://dbs.lacity.gov/adu/approved-standard-plans",
-    note: "California baseline cost data and permit-fee schedules.",
+    label: "ADUVerified — Los Angeles ADU cost guide",
+    url: "https://aduverified.com/los-angeles/adu-cost",
+    note: "The calculator's Los Angeles per-square-foot baselines and the $15,000–$35,000 California soft-cost range are the planning figures used on that guide. They are not taken from the LADBS Standard Plan catalog.",
   },
   {
     label: "California HCD — 2026 ADU Handbook",
     url: "https://www.hcd.ca.gov/building-standards/adu/handbook",
-    note: "Statewide fee-waiver rules (under 750 sqft) effective 2026.",
+    note: "Impact-fee exemption at 750 square feet of interior livable space or less. Connection charges are a separate rule.",
+  },
+  {
+    label: "Government Code section 66311.5",
+    url: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66311.5.",
+    note: "Impact fees and the separate rules for connection fees and capacity charges.",
   },
   {
     label: "Apartment List — Los Angeles Rent Report (2026)",
@@ -121,8 +126,9 @@ export default function CostCalculatorPage() {
         <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-4">
           We start with a 2026 Los Angeles baseline cost per square foot for
           each ADU build type — detached, garage conversion, attached, junior
-          ADU, and prefab — sourced from public construction-cost data and
-          permit fee schedules. We then apply two adjustments:
+          ADU, and prefab. Those baselines are the same planning figures used
+          on the Los Angeles cost guide. They are not published by the LADBS
+          Standard Plan catalog. We then apply two adjustments:
         </p>
         <ol className="space-y-4 max-w-prose">
           <li className="text-base text-ink-soft leading-relaxed">
@@ -141,10 +147,11 @@ export default function CostCalculatorPage() {
         </ol>
         <p className="mt-4 text-base text-ink-soft leading-relaxed max-w-prose">
           Soft-cost ranges (design, structural engineering, plan check,
-          permits, school fees, utility hookups) are state-specific and based
-          on typical permit-fee schedules. Where applicable, we flag the
-          under-750-sqft fee waiver, which can save $5K–$15K in California
-          under 2026 HCD rules.
+          permits, school fees, utility hookups) are the site&apos;s
+          state-level planning ranges. They are not a city fee schedule. In
+          California, the calculator flags the impact-fee exemption at 750
+          square feet of interior livable space or less. That exemption does
+          not waive connection charges.
         </p>
         <p className="mt-4 text-sm text-ink-muted leading-relaxed max-w-prose italic">
           The estimate is a planning range — not a quote. Real bids from

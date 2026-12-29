@@ -31,6 +31,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${SITE_URL}/los-angeles/adu-permit-process`,
+      lastModified: new Date("2026-12-29"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/los-angeles/legalize-unpermitted-adu`,
+      lastModified: new Date("2026-12-28"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/los-angeles/which-jurisdiction`,
+      lastModified: new Date("2026-12-27"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/san-diego/adu-cost`,
       lastModified: new Date("2026-06-14"),
       changeFrequency: "monthly",

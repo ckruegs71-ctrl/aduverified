@@ -35,6 +35,11 @@ We currently serve California, Oregon, Washington, Colorado, Texas, and Arizona.
 
 ## City ADU cost guides
 - ${SITE_URL}/los-angeles/adu-cost: Los Angeles ADU cost guide
+- ${SITE_URL}/los-angeles/adu-permit-process: City of Los Angeles ADU permit process, including the 15-business-day completeness notice and the 60-day decision
+- ${SITE_URL}/los-angeles/legalize-unpermitted-adu: Legalizing a City of Los Angeles unpermitted ADU built before January 1, 2020
+- ${SITE_URL}/los-angeles/which-jurisdiction: Whether an LA-area lot is in the City of Los Angeles, unincorporated LA County, or another city
+- ${SITE_URL}/feed.xml: RSS feed of guides and articles
+- ${SITE_URL}/los-angeles/feed.xml: RSS feed of Los Angeles articles
 - ${SITE_URL}/san-diego/adu-cost: San Diego ADU cost guide
 - ${SITE_URL}/sacramento/adu-cost: Sacramento ADU cost guide
 - ${SITE_URL}/san-jose/adu-cost: San Jose / Bay Area ADU cost guide — public cost ranges, City preapproved plans, permit fees, and impact-fee rules

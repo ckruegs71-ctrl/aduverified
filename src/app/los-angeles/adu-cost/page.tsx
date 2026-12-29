@@ -20,6 +20,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}${PAGE_PATH}`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Los Angeles ADU Cost 2026: Prices, Fees & ROI",
+    description:
+      "Los Angeles detached ADUs typically cost $200K–$400K in 2026; garage conversions $100K–$220K. Standard Plan savings, fees, timelines, and ROI.",
+    images: ["/opengraph-image"],
+  },
 };
 
 const FAQS: { q: string; a: string }[] = [
@@ -41,7 +48,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Are ADU impact fees waived for smaller units in LA?",
-    a: "Yes — under California's 2026 HCD rules, ADUs under 750 square feet are exempt from local impact fees, special-district fees, and water/sewer connection charges. ADUs under 500 square feet are also exempt from school impact fees (LAUSD charges $4.79/sqft on residential additions ≥500 sqft). These waivers can save $5,000–$15,000 versus building over the 750-sqft threshold.",
+    a: "California bars impact fees on an ADU with 750 square feet of interior livable space or less. Connection fees and capacity charges are not impact fees. A conversion or junior ADU described in Government Code section 66323(a)(1) generally cannot be charged a new-connection fee, unless it is built with a new single-family dwelling. Other ADUs may be charged a connection fee or capacity charge proportionate to the burden on the water or sewer system. School fees are a separate rule and can apply above 500 square feet. Confirm the current fee quote with LADBS and LAUSD.",
   },
   {
     q: "How much rent can a 1-bedroom ADU in Los Angeles get?",
@@ -72,7 +79,7 @@ const FAQS: { q: string; a: string }[] = [
 const SOURCES: { label: string; url: string; note: string }[] = [
   {
     label: "LA Department of Building and Safety — ADU Standard Plan Program",
-    url: "https://dbs.lacity.gov/adu/approved-standard-plans",
+    url: "https://dbs.lacity.gov/standard-plans-page-filtered",
     note: "Pre-approved plans, participating firms, permit acceleration.",
   },
   {
@@ -83,7 +90,7 @@ const SOURCES: { label: string; url: string; note: string }[] = [
   {
     label: "California Department of Housing and Community Development — 2026 ADU Handbook",
     url: "https://www.hcd.ca.gov/building-standards/adu/handbook",
-    note: "Impact fee waivers for ADUs under 750 sqft; statewide rules effective 2026.",
+    note: "Impact-fee exemption at 750 square feet of interior livable space or less. Connection charges are a separate rule.",
   },
   {
     label: "Apartment List — Los Angeles Rent Report (June 2026)",
@@ -151,16 +158,17 @@ export default function LosAngelesAduCostPage() {
         </h2>
         <p className="text-base text-ink leading-relaxed">
           In 2026, building a <strong>detached ADU in Los Angeles</strong>{" "}
-          typically costs <strong>$200,000–$400,000</strong>, while a{" "}
+          typically costs <strong>$200,000–$400,000 all-in</strong>, including
+          design, permits, and other soft costs. A{" "}
           <strong>garage conversion</strong> runs{" "}
           <strong>$100,000–$220,000</strong>. Per-square-foot costs range from
           about <strong>$250 (large detached)</strong> to{" "}
           <strong>$400 (small or premium-finish)</strong>, and depend most on
           size, finish level, and lot conditions.{" "}
           <strong>Soft costs</strong> — design, plan check, building permit,
-          school fees, and utility hookups —{" "}
-          typically add <strong>$15,000–$35,000</strong> on top of hard
-          construction.
+          school fees, and utility hookups — are typically{" "}
+          <strong>$15,000–$35,000</strong> of that all-in total, not a second
+          charge on top of it.
         </p>
       </section>
 
@@ -186,8 +194,9 @@ export default function LosAngelesAduCostPage() {
           Cost breakdown by build type
         </h2>
         <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-6">
-          These are total project costs in 2026 LA — hard construction plus
-          typical soft costs — for a mid-finish build. Premium finishes (custom
+          These are all-in project costs in 2026 LA — hard construction plus
+          typical soft costs — for a mid-finish build. The $200,000–$400,000
+          detached range on this page is that all-in total. Premium finishes (custom
           cabinetry, high-end appliances, hardwood) push to the top of each
           range; very small or shell-only builds sit at the bottom.
         </p>
@@ -244,8 +253,10 @@ export default function LosAngelesAduCostPage() {
         </h2>
         <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-4">
           The biggest single lever on cost and timeline in Los Angeles is the{" "}
-          <strong>LADBS Standard Plan Program</strong> — a catalog of roughly 75
-          ADU designs already pre-approved for code compliance. Choosing one
+          <strong>LADBS Standard Plan Program</strong> — a catalog of ADU
+          designs already pre-approved for code compliance. LADBS does not
+          publish a fixed plan count, and the catalog changes, so use the live
+          list. Choosing one
           collapses plan check from months to weeks because LADBS doesn&apos;t
           re-audit the design; they only verify site fit. LA County runs a
           parallel <strong>Pre-Approved ADU</strong> program for unincorporated
@@ -261,12 +272,13 @@ export default function LosAngelesAduCostPage() {
           rent of construction time, contingency reserve).
         </p>
         <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-4">
-          Stacked with the <strong>2026 HCD impact-fee waiver</strong> for ADUs
-          under 750 square feet — no local impact fees, no water/sewer
-          connection charges, no school fees under 500 sqft — homeowners
-          typically save <strong>$10,000–$20,000</strong> and{" "}
-          <strong>2–4 months</strong> of permitting time versus a custom design
-          over 750 sqft.
+          An ADU with <strong>750 square feet of interior livable space or
+          less</strong> cannot be charged an impact fee. That size line does
+          not waive water or sewer connection charges. School fees are a
+          separate rule and can apply above 500 square feet. The{" "}
+          <strong>$10,000–$20,000</strong> and <strong>2–4 months</strong>{" "}
+          figures on this page are the Standard Plan savings estimate, not a
+          fee-waiver total.
         </p>
         <p className="text-sm text-ink-muted leading-relaxed max-w-prose">
           The trade-off: standard plans aren&apos;t infinitely customizable. If
@@ -289,10 +301,10 @@ export default function LosAngelesAduCostPage() {
           Hard costs vs. soft costs
         </h2>
         <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-6">
-          Most homeowners only think about construction — but on a typical LA
-          ADU project, <strong>soft costs are $15,000–$35,000</strong> on top of
-          the build. Knowing them upfront is the difference between &ldquo;on
-          budget&rdquo; and &ldquo;short $20K at framing.&rdquo;
+          Most homeowners only think about construction. On a typical LA ADU
+          project, <strong>soft costs of $15,000–$35,000</strong> are part of
+          the all-in ranges above. They are listed separately so you can see
+          design, permits, and hookups apart from the build itself.
         </p>
         <div className="grid gap-6 md:grid-cols-2">
           <div className="border border-rule bg-paper-soft px-5 py-5">
@@ -321,10 +333,10 @@ export default function LosAngelesAduCostPage() {
           </div>
         </div>
         <p className="mt-6 text-sm text-ink-muted leading-relaxed max-w-prose">
-          ADUs <strong>under 750 sqft</strong> skip most impact and utility
-          connection fees under 2026 California rules. Under 500 sqft, school
-          fees go away too. This is why the &ldquo;build smaller&rdquo;
-          strategy is so often the math-optimal one.
+          An ADU with <strong>750 square feet of interior livable space or
+          less</strong> is exempt from impact fees. Connection fees and
+          capacity charges are not impact fees and are not waived by that size
+          line. School fees can still apply above 500 square feet.
         </p>
       </section>
 
@@ -336,8 +348,9 @@ export default function LosAngelesAduCostPage() {
         <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-6">
           For a new detached ADU in LA with mid-grade finishes, all-in cost
           tracks size pretty closely. Bigger builds get cheaper per square foot
-          (fixed costs spread), but blow past the 750-sqft fee waiver and
-          re-incur $5K–$15K in impact fees.
+          (fixed costs spread). Above 750 square feet of interior livable
+          space, impact fees can apply. This page&apos;s planning figure for
+          that extra fee is $5,000–$15,000.
         </p>
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
@@ -424,12 +437,13 @@ export default function LosAngelesAduCostPage() {
           </li>
           <li>
             <p className="text-ink font-medium">
-              2. Stay under 750 sqft (~$5K–$15K in fees saved)
+              2. Stay at 750 sq ft of interior livable space or less
             </p>
             <p className="mt-1 text-sm text-ink-soft leading-relaxed">
-              California waives local impact fees, utility connection charges,
-              and capacity fees on ADUs under 750 sqft. Under 500 sqft, school
-              fees go away too.
+              California bars impact fees on an ADU with 750 square feet of
+              interior livable space or less. That rule does not waive
+              connection charges or capacity charges. School fees can apply
+              above 500 square feet.
             </p>
           </li>
           <li>
@@ -448,7 +462,8 @@ export default function LosAngelesAduCostPage() {
             </p>
             <p className="mt-1 text-sm text-ink-soft leading-relaxed">
               You already have the foundation, walls, and roof. Conversions
-              typically run $100K–$220K versus $250K+ for new detached. Big
+              typically run $100K–$220K all-in, versus $200K–$400K all-in for
+              a new detached ADU. Big
               caveat: older garages often need structural reinforcement
               ($10K–$25K hidden cost) to meet current code. Compare the
               tradeoffs in our{" "}
@@ -594,6 +609,18 @@ export default function LosAngelesAduCostPage() {
           {
             href: "/los-angeles/standard-plan-program",
             label: "LA Standard Plan Program",
+          },
+          {
+            href: "/los-angeles/adu-permit-process",
+            label: "LA ADU permit process",
+          },
+          {
+            href: "/los-angeles/legalize-unpermitted-adu",
+            label: "Legalize an unpermitted ADU",
+          },
+          {
+            href: "/los-angeles/which-jurisdiction",
+            label: "Which LA-area rules apply",
           },
           {
             href: "/guides/california-ab-956-two-detached-adus",

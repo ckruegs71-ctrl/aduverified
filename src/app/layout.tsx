@@ -107,6 +107,18 @@ export default function RootLayout({
     >
       <head>
         <link rel="llms" href="/llms.txt" />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="ADUVerified guides and articles"
+          href="/feed.xml"
+        />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="ADUVerified Los Angeles"
+          href="/los-angeles/feed.xml"
+        />
         {/* Google Analytics 4 — plain script tags in <head> per Google's official
             install guide. We avoid next/script with strategy="afterInteractive"
             because in this Next.js / Turbopack setup the scripts get buried in
