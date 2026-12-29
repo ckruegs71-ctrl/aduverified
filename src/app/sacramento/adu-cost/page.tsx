@@ -32,7 +32,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Are ADU fees waived for smaller units in Sacramento?",
-    a: "Yes — 2026 California HCD rules waive most local impact fees, water/sewer capacity charges, and connection fees for ADUs under 750 square feet across all California cities, including Sacramento. Under 500 square feet, school facility fees also go away. Total potential savings: $5,000–$15,000 versus building over 750 sqft.",
+    a: "In California, including Sacramento, an ADU with 750 square feet of interior livable space or less cannot be charged an impact fee. Connection fees and capacity charges are not impact fees. School fees can apply above 500 square feet. The $5,000–$15,000 figure on this page is a planning range, not a Sacramento fee quote.",
   },
   {
     q: "How much rent can a 1-bedroom ADU in Sacramento get?",
@@ -48,7 +48,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Are permit fees lower in Sacramento than other California cities?",
-    a: "Yes, somewhat. Sacramento ADU permit fees typically run $5,000–$15,000 total versus $8,000–$25,000+ in LA or San Diego — partly because Sacramento has lower impact fees and partly because the city actively streamlines the ADU permit process. The 2026 fee waivers under 750 sqft apply equally across California.",
+    a: "Yes, somewhat. Sacramento ADU permit fees typically run $5,000–$15,000 total versus $8,000–$25,000+ in LA or San Diego — partly because Sacramento has lower impact fees and partly because the city actively streamlines the ADU permit process. The California impact-fee exemption at 750 square feet of interior livable space or less applies in Sacramento as it does elsewhere in the state.",
   },
   {
     q: "Can I get a loan to build an ADU in Sacramento?",
@@ -65,7 +65,7 @@ const SOURCES: { label: string; url: string; note: string }[] = [
   {
     label: "California HCD — 2026 ADU Handbook",
     url: "https://www.hcd.ca.gov/building-standards/adu/handbook",
-    note: "Statewide fee-waiver rules (under 750 sqft) effective 2026.",
+    note: "Impact-fee exemption at 750 square feet of interior livable space or less. Connection charges are separate.",
   },
   {
     label: "Apartment List — Sacramento Rent Report",
@@ -238,7 +238,7 @@ export default function SacramentoAduCostPage() {
         <h2 className="display-sm text-2xl text-ink mb-4">How to lower the cost</h2>
         <ol className="space-y-5 max-w-prose">
           <li><p className="text-ink font-medium">1. Use a Permit-Ready plan ($8K–$15K + 2–3 months saved)</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">Highest-leverage Sacramento move.</p></li>
-          <li><p className="text-ink font-medium">2. Stay under 750 sqft ($5K–$15K in fees saved)</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">2026 California rules waive impact + most utility connection fees under 750 sqft.</p></li>
+          <li><p className="text-ink font-medium">2. Stay at 750 sq ft of interior livable space or less</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">California bars impact fees at that size. Connection charges are a separate rule.</p></li>
           <li><p className="text-ink font-medium">3. Get 3+ written bids</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">Sacramento builder bids vary 20–35% for identical scopes.</p></li>
           <li><p className="text-ink font-medium">4. Consider garage conversion</p><p className="mt-1 text-sm text-ink-soft leading-relaxed">$75K–$140K vs $200K+ for new detached. Watch for older stucco-frame garage reinforcement needs ($8K–$20K).</p></li>
         </ol>

@@ -122,6 +122,23 @@ export default async function StatePage({
               </Link>
             ))}
           </div>
+          {info.slug === "california" ? (
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              Los Angeles articles:{" "}
+              <Link href="/los-angeles/adu-permit-process" className="text-sage-600 underline-grow">
+                City of LA permit process
+              </Link>
+              ,{" "}
+              <Link href="/los-angeles/legalize-unpermitted-adu" className="text-sage-600 underline-grow">
+                legalizing an unpermitted ADU
+              </Link>
+              , and{" "}
+              <Link href="/los-angeles/which-jurisdiction" className="text-sage-600 underline-grow">
+                which LA-area rules apply
+              </Link>
+              .
+            </p>
+          ) : null}
         </section>
       ) : null}
 

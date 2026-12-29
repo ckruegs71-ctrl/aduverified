@@ -10,150 +10,24 @@ const LAST_REVIEWED = "2026-12-21";
 export const metadata: Metadata = {
   title: "LA Standard Plan Program: Complete 2026 Guide for Homeowners",
   description:
-    "LA's Standard Plan Program offers 60+ pre-approved ADU designs from 25+ firms, plus one fully-free city plan (YOU-ADU). Save $10K–$20K + 2–4 months on permitting. Full plan catalog, YOU-ADU details, eligibility, and step-by-step.",
+    "LA's Standard Plan Program offers pre-approved ADU designs, plus one fully free city plan (YOU-ADU). Save $10K–$20K + 2–4 months on permitting. How the catalog works, YOU-ADU details, eligibility, and step-by-step.",
   alternates: { canonical: PAGE_PATH },
   openGraph: {
     title: "LA Standard Plan Program: Complete 2026 Guide",
     description:
-      "60+ pre-approved ADU plans, including one fully-free design (YOU-ADU). Save $10K–$20K + 2–4 months. Curated plan catalog, how to use, eligibility.",
+      "Pre-approved ADU plans, including one fully free design (YOU-ADU). Save $10K–$20K + 2–4 months. How to use a plan, eligibility, and limits.",
     url: `${SITE_URL}${PAGE_PATH}`,
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "LA Standard Plan Program: Complete 2026 Guide",
+    description:
+      "Pre-approved ADU plans, including one fully free design (YOU-ADU). Save $10K–$20K + 2–4 months.",
+    images: ["/opengraph-image"],
+  },
 };
 
-// Curated featured plans by use case (the full live list lives on LADBS;
-// we surface what's most useful for typical LA homeowners).
-const FEATURED_PLANS: {
-  useCase: string;
-  planId: string;
-  firm: string;
-  sqft: number;
-  bedrooms: string;
-  note: string;
-}[] = [
-  {
-    useCase: "Smallest 1BR (max fee savings)",
-    planId: "YOU-ADU",
-    firm: "City of Los Angeles",
-    sqft: 455,
-    bedrooms: "1BR",
-    note: "Free for any LA property owner; 4 aesthetic variants.",
-  },
-  {
-    useCase: "Tight-lot studio",
-    planId: "ADU62",
-    firm: "ERW Design",
-    sqft: 248,
-    bedrooms: "Studio",
-    note: "Smallest plan in the catalog. Fits the tiniest backyards.",
-  },
-  {
-    useCase: "Compact 1BR rental",
-    planId: "ADU71",
-    firm: "Plús Hús",
-    sqft: 438,
-    bedrooms: "1BR",
-    note: "Under 500 sqft — exempt from impact fees and school fees.",
-  },
-  {
-    useCase: "Sweet-spot 1BR",
-    planId: "ADU46",
-    firm: "Lytemods",
-    sqft: 603,
-    bedrooms: "1BR",
-    note: "Under 750 sqft — qualifies for impact fee waiver.",
-  },
-  {
-    useCase: "Spacious 2BR family",
-    planId: "ADU33",
-    firm: "Cottage",
-    sqft: 748,
-    bedrooms: "2BR",
-    note: "At the 750 sqft fee-waiver threshold.",
-  },
-  {
-    useCase: "Mid-size 2BR",
-    planId: "ADU48",
-    firm: "Lytemods",
-    sqft: 907,
-    bedrooms: "2BR",
-    note: "Over 750 sqft — impact fees apply.",
-  },
-  {
-    useCase: "Large 3BR",
-    planId: "ADU45",
-    firm: "Lytemods",
-    sqft: 1_200,
-    bedrooms: "3BR",
-    note: "Largest plan in the catalog. Full-family scale.",
-  },
-  {
-    useCase: "2-story option",
-    planId: "ADU75",
-    firm: "YD Group",
-    sqft: 1_180,
-    bedrooms: "3BR",
-    note: "Two-story design — works on narrow lots.",
-  },
-];
-
-// Top firms by active plan count (current LADBS catalog).
-const TOP_FIRMS: { name: string; plans: number; sizeRange: string; specialty: string }[] = [
-  {
-    name: "Lytemods",
-    plans: 7,
-    sizeRange: "275–1,200 sqft",
-    specialty: "Widest range, studios to 3BR",
-  },
-  {
-    name: "neXt Dwelling",
-    plans: 6,
-    sizeRange: "400–1,000 sqft",
-    specialty: "Multiple 1BR variants",
-  },
-  {
-    name: "YD Group",
-    plans: 4,
-    sizeRange: "497–1,180 sqft",
-    specialty: "Includes a 2-story design",
-  },
-  {
-    name: "Butterfly Dwellings",
-    plans: 4,
-    sizeRange: "696–1,044 sqft",
-    specialty: "1BR through 3BR",
-  },
-  {
-    name: "ADU Garage Designs",
-    plans: 3,
-    sizeRange: "280–400 sqft",
-    specialty: "Studios and compact 1BR",
-  },
-  {
-    name: "Modal",
-    plans: 3,
-    sizeRange: "351–567 sqft",
-    specialty: "Studio and 1BR designs under fee threshold",
-  },
-  {
-    name: "Cover",
-    plans: 3,
-    sizeRange: "512–870 sqft",
-    specialty: "1BR and 2BR variants",
-  },
-  {
-    name: "Cottage",
-    plans: 2,
-    sizeRange: "500–748 sqft",
-    specialty: "1BR (500 sqft) and 2BR (748 sqft)",
-  },
-  {
-    name: "Villa Homes",
-    plans: 2,
-    sizeRange: "569–750 sqft",
-    specialty: "1BR and 2BR right at fee threshold",
-  },
-];
 
 const FAQS: { q: string; a: string }[] = [
   {
@@ -201,7 +75,7 @@ const FAQS: { q: string; a: string }[] = [
 const SOURCES: { label: string; url: string; note: string }[] = [
   {
     label: "LADBS — ADU Standard Plan Program (full plan catalog)",
-    url: "https://dbs.lacity.gov/adu/approved-standard-plans",
+    url: "https://dbs.lacity.gov/standard-plans-page-filtered",
     note: "Authoritative live list of every active and pending plan, with sizes and firm details.",
   },
   {
@@ -217,7 +91,7 @@ const SOURCES: { label: string; url: string; note: string }[] = [
   {
     label: "California HCD — 2026 ADU Handbook",
     url: "https://www.hcd.ca.gov/building-standards/adu/handbook",
-    note: "Statewide ADU rules including fee waivers for units under 750 / 500 sqft.",
+    note: "Impact-fee exemption at 750 square feet of interior livable space or less. Connection charges are separate.",
   },
   {
     label: "Metropolis Magazine — coverage of the program",
@@ -252,7 +126,7 @@ export default function StandardPlanProgramPage() {
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}${PAGE_PATH}` },
     description:
-      "Complete 2026 guide to LA's Standard Plan Program. 60+ pre-approved ADU designs from 25+ architecture firms, plus the fully-free YOU-ADU plan. Saves $10K-$20K + 2-4 months. Catalog, eligibility, step-by-step, limitations.",
+      "Complete 2026 guide to LA's Standard Plan Program, including the fully free YOU-ADU plan. Saves $10K-$20K + 2-4 months. Eligibility, step-by-step, and limitations.",
   };
 
   return (
@@ -279,15 +153,15 @@ export default function StandardPlanProgramPage() {
           Quick answer
         </h2>
         <p className="text-base text-ink leading-relaxed">
-          The <strong>LA Standard Plan Program</strong> is a catalog of{" "}
-          <strong>60+ ADU designs</strong> from <strong>25+ architecture firms</strong>{" "}
-          that LADBS has already pre-approved for code compliance — plus one
-          fully-free city-owned plan called <strong>YOU-ADU</strong>. Picking a
+          The <strong>LA Standard Plan Program</strong> is a catalog of ADU
+          designs that LADBS has already pre-approved for code compliance, plus
+          one fully free city-owned plan called <strong>YOU-ADU</strong>. LADBS
+          does not publish a fixed plan or firm count, and new designs are added
+          on a rolling basis. Picking a
           Standard Plan typically saves <strong>$10,000–$20,000</strong> in
           design and plan-check costs and{" "}
-          <strong>2–4 months</strong> off the permitting timeline. Plans range
-          from <strong>248 sqft studios</strong> to{" "}
-          <strong>1,200 sqft 3-bedroom</strong> designs.
+          <strong>2–4 months</strong> off the permitting timeline. Check the
+          live LADBS catalog for the sizes currently listed.
         </p>
       </section>
 
@@ -325,10 +199,9 @@ export default function StandardPlanProgramPage() {
         <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-4">
           The program emerged from California legislation pushing for faster
           ADU approvals (AB-68 in 2020 set state-level review deadlines) and
-          from LA&apos;s own affordable housing strategy. LADBS launched the
-          pilot with 14 firms; today the active catalog is approximately{" "}
-          <strong>60+ plans across 25+ firms</strong>, with new submissions
-          regularly added.
+          from LA&apos;s own affordable housing strategy. LADBS says new
+          designs are added to the catalog on a rolling basis and does not
+          publish a current plan count.
         </p>
         <p className="text-sm text-ink-muted leading-relaxed max-w-prose">
           Two important caveats: <strong>(1)</strong> the program only applies
@@ -441,11 +314,12 @@ export default function StandardPlanProgramPage() {
           </dl>
         </div>
         <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-3">
-          At 455 sqft, YOU-ADU is also small enough to qualify for{" "}
-          <strong>full fee waivers</strong> under 2026 California rules — no
-          local impact fees, no utility connection charges, and (under 500
-          sqft) no school facility fees. That stacks the plan&apos;s free
-          status with another $5K–$15K in fee savings.
+          At 455 sqft, YOU-ADU is under the{" "}
+          <strong>750-square-foot impact-fee line</strong>, so it cannot be
+          charged an impact fee. That size does not waive a water or sewer
+          connection charge. School fees are a separate rule and can apply
+          above 500 square feet. Confirm the fee quote on the permit
+          application.
         </p>
         <p className="text-sm text-ink-muted leading-relaxed max-w-prose">
           The trade-off: 455 sqft is small — workable as a 1-person rental, an
@@ -454,93 +328,40 @@ export default function StandardPlanProgramPage() {
         </p>
       </section>
 
-      {/* Featured plans table */}
+      {/* Live catalog */}
       <section className="mb-14">
         <h2 className="display-sm text-2xl text-ink mb-4">
-          Featured plans by use case
+          Use the live LADBS catalog
         </h2>
         <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-6">
-          The full catalog has 60+ plans; here&apos;s a curated shortlist
-          covering the most common LA homeowner use cases. Plan IDs link to
-          the official LADBS page when you&apos;re ready to compare.
+          Plan IDs, firms, and sizes change. This page does not keep a
+          shortlist, because an older list can name plans the live catalog no
+          longer shows. YOU-ADU is the city plan confirmed on the LADBS
+          YOU-ADU page: plan number YOU-ADU, status Approved, 1 story,
+          1 bedroom with options, 455 square feet.
         </p>
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-rule text-left text-ink-muted font-mono text-xs">
-                <th className="py-3 pr-4 font-normal uppercase tracking-wider">Use case</th>
-                <th className="py-3 pr-4 font-normal uppercase tracking-wider">Plan ID</th>
-                <th className="py-3 pr-4 font-normal uppercase tracking-wider">Firm</th>
-                <th className="py-3 pr-4 font-normal uppercase tracking-wider">Size</th>
-                <th className="py-3 font-normal uppercase tracking-wider">Note</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-rule">
-              {FEATURED_PLANS.map((p) => (
-                <tr key={p.planId}>
-                  <td className="py-3 pr-4 text-ink font-medium">{p.useCase}</td>
-                  <td className="py-3 pr-4 text-ink-soft font-mono text-xs">{p.planId}</td>
-                  <td className="py-3 pr-4 text-ink-soft">{p.firm}</td>
-                  <td className="py-3 pr-4 text-ink-soft">
-                    {p.sqft.toLocaleString()} sqft · {p.bedrooms}
-                  </td>
-                  <td className="py-3 text-ink-soft text-xs">{p.note}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-sm text-ink-muted leading-relaxed max-w-prose">
+        <p className="text-sm text-ink-muted leading-relaxed max-w-prose">
           See the{" "}
           <a
-            href="https://dbs.lacity.gov/adu/approved-standard-plans"
+            href="https://dbs.lacity.gov/standard-plans-page-filtered"
             target="_blank"
             rel="noopener"
             className="text-sage-600 underline-grow font-medium"
           >
             full live catalog at LADBS ↗
           </a>{" "}
-          for every active plan with downloadable PDFs.
-        </p>
-      </section>
-
-      {/* Top firms */}
-      <section className="mb-14">
-        <h2 className="display-sm text-2xl text-ink mb-4">
-          Top participating firms
-        </h2>
-        <p className="text-base text-ink-soft leading-relaxed max-w-prose mb-6">
-          Roughly 25 firms have active plans in the program. Here are the most
-          prolific — useful if you want a broader range of layouts from one
-          firm, or want to evaluate design style by browsing a firm&apos;s
-          full slate.
-        </p>
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-rule text-left text-ink-muted font-mono text-xs">
-                <th className="py-3 pr-4 font-normal uppercase tracking-wider">Firm</th>
-                <th className="py-3 pr-4 font-normal uppercase tracking-wider">Active plans</th>
-                <th className="py-3 pr-4 font-normal uppercase tracking-wider">Size range</th>
-                <th className="py-3 font-normal uppercase tracking-wider">What they offer</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-rule">
-              {TOP_FIRMS.map((f) => (
-                <tr key={f.name}>
-                  <td className="py-3 pr-4 text-ink font-medium">{f.name}</td>
-                  <td className="py-3 pr-4 text-ink-soft">{f.plans}</td>
-                  <td className="py-3 pr-4 text-ink-soft">{f.sizeRange}</td>
-                  <td className="py-3 text-ink-soft text-xs">{f.specialty}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-sm text-ink-muted leading-relaxed max-w-prose">
-          Some firms (like Abodu, Cottage, and Villa Homes) also operate as
-          full-service builders bundling design + construction. Others are
-          architects who license their plans for any builder to construct.
+          for the plans currently listed, and the{" "}
+          <a
+            href="https://dbs.lacity.gov/approved-standard-plans/you-adu"
+            target="_blank"
+            rel="noopener"
+            className="text-sage-600 underline-grow font-medium"
+          >
+            YOU-ADU page ↗
+          </a>{" "}
+          for the free city plan. Private plans are bought from the firm that
+          owns them. LADBS says possession of a standard plan does not replace
+          the building permit.
         </p>
       </section>
 
@@ -557,13 +378,13 @@ export default function StandardPlanProgramPage() {
           <div className="border border-rule bg-paper-soft px-5 py-5">
             <p className="kicker text-sage-600 mb-3">LADBS (City of LA)</p>
             <ul className="space-y-2 text-sm text-ink-soft">
-              <li>· 60+ active plans from 25+ firms</li>
+              <li>· Pre-approved plans listed in the live LADBS catalog</li>
               <li>· YOU-ADU plan free for any LA property owner</li>
               <li>· Apply through LADBS counter or online</li>
               <li>· Applies to incorporated City of LA addresses only</li>
             </ul>
             <a
-              href="https://dbs.lacity.gov/adu/approved-standard-plans"
+              href="https://dbs.lacity.gov/standard-plans-page-filtered"
               target="_blank"
               rel="noopener"
               className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-sage-600 underline-grow"
@@ -618,8 +439,9 @@ export default function StandardPlanProgramPage() {
             <p className="mt-1 text-sm text-ink-soft leading-relaxed">
               Browse the LADBS catalog. Match plan footprint to your buildable
               area, configuration to your needs, and size to your fee-waiver
-              strategy (under 750 sqft and especially under 500 sqft both
-              unlock significant fee savings).
+              strategy. At 750 square feet of interior livable space or less,
+              impact fees do not apply. Connection charges are a separate
+              question. School fees can apply above 500 square feet.
             </p>
           </li>
           <li>
@@ -744,7 +566,11 @@ export default function StandardPlanProgramPage() {
           <span aria-hidden>→</span>
         </Link>
         <p className="mt-6 text-sm text-ink-muted">
-          Cost estimates first?{" "}
+          Permit steps are in the{" "}
+          <Link href="/los-angeles/adu-permit-process" className="text-sage-600 underline-grow font-medium">
+            City of LA permit guide
+          </Link>
+          . Cost estimates first?{" "}
           <Link
             href="/tools/adu-cost-calculator"
             className="text-sage-600 underline-grow font-medium"

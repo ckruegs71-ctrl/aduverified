@@ -105,7 +105,7 @@ function calculate(
   const totalLow = hardLow + softLow;
   const totalHigh = hardHigh + softHigh;
 
-  const feeWaiverEligible = sqft < 750;
+  const feeWaiverEligible = sqft <= 750;
 
   return {
     perSqftLow,
@@ -199,8 +199,8 @@ export function CostCalculator() {
         <Field
           label="3. How big?"
           hint={
-            sqft < 750
-              ? "✓ Under 750 sqft — qualifies for impact fee waivers in many areas."
+            sqft <= 750
+              ? "✓ 750 sqft or less — California bars impact fees at 750 sq ft of interior livable space or less. Connection charges are separate."
               : "Over 750 sqft — local impact fees typically apply ($5K–$15K extra)."
           }
         >
@@ -295,15 +295,17 @@ export function CostCalculator() {
 
             {result.feeWaiverEligible ? (
               <p className="mt-5 text-sm text-sage-700 leading-relaxed">
-                <strong>✓ Fee-waiver eligible.</strong> California waives most
-                local impact and utility-connection fees on ADUs under 750
-                sqft; under 500 sqft, school fees go away too. Other states have
-                similar programs — your builder can confirm.
+                <strong>✓ Impact-fee exemption.</strong> California bars impact
+                fees on an ADU with 750 square feet of interior livable space or
+                less. Connection fees and capacity charges are not impact fees.
+                School fees can apply above 500 square feet. Other states set
+                their own fees — your builder can confirm.
               </p>
             ) : (
               <p className="mt-5 text-sm text-ink-muted leading-relaxed">
                 Over 750 sqft — local impact fees (typically $5K–$15K) and
-                school fees usually apply on top of the soft costs shown.
+                school fees usually apply. Connection charges can apply at any
+                size, depending on the unit type.
               </p>
             )}
 
