@@ -13,6 +13,8 @@ export function CityCostRelatedLinks({
 }) {
   const links = [
     { href: "/tools/adu-cost-calculator", label: "ADU cost calculator" },
+    { href: "/financing", label: "ADU financing hub" },
+    { href: "/tools/adu-payment-calculator", label: "Payment and rent calculator" },
     { href: "/guides/adu-financing", label: "How to finance an ADU" },
     {
       href: "/guides/garage-conversion-vs-detached-adu",

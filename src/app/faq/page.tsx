@@ -78,6 +78,14 @@ export default function FaqPage() {
           planning costs, permit and impact-fee notes, and typical timelines
           for the markets homeowners ask about most.
         </p>
+        <p className="mt-4 max-w-prose text-base leading-relaxed text-ink-soft">
+          For loan structure, after-completion value, rental-income rules, and
+          state assistance pages, start at the{" "}
+          <Link href="/financing" className="text-sage-600 underline-grow">
+            financing hub
+          </Link>
+          . Those pages are education, not a loan offer.
+        </p>
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
           {CITY_COST_LINKS.map((city) => (
             <li key={city.href}>

@@ -80,10 +80,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...GUIDES.map((g) => ({
       url: `${SITE_URL}${g.href}`,
-      lastModified: new Date(GUIDES_REVIEWED),
+      lastModified: new Date(g.lastReviewed ?? GUIDES_REVIEWED),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    {
+      url: `${SITE_URL}/financing`,
+      lastModified: new Date("2026-12-29"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/tools/adu-payment-calculator`,
+      lastModified: new Date("2026-12-29"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 
   const stateRoutes: MetadataRoute.Sitemap = STATES.map((s) => ({

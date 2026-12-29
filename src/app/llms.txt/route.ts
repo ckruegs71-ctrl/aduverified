@@ -20,7 +20,13 @@ We currently serve California, Oregon, Washington, Colorado, Texas, and Arizona.
 ## Key pages
 - ${SITE_URL}/: Get matched with ADU builders (lead form)
 - ${SITE_URL}/guides: Hub for long-form ADU guides (financing, California AB 956, garage conversion vs. detached)
+- ${SITE_URL}/financing: Educational ADU financing hub. No loan offers, quoted rates, or applications.
 - ${SITE_URL}/guides/adu-financing: How to finance an ADU — HELOC, cash-out refinance, renovation loans (HomeStyle, FHA 203(k)), construction loans, and cash. Educational; no interest rates or loan approvals.
+- ${SITE_URL}/guides/home-equity-loan-vs-heloc: Home equity loan versus HELOC, using CFPB product descriptions.
+- ${SITE_URL}/guides/adu-after-completion-value: How as-completed / after-completion value works on renovation mortgages.
+- ${SITE_URL}/guides/adu-rental-income-qualifying: When Fannie Mae, Freddie Mac, and FHA allow ADU rent in qualifying.
+- ${SITE_URL}/guides/adu-assistance-programs: State ADU assistance notes for CA, OR, WA, CO, TX, and AZ, with funding status only as agencies state it.
+- ${SITE_URL}/tools/adu-payment-calculator: Payment and rent calculator. Every rate, cost, rent, and term is entered by the user. Prefills are labeled examples.
 - ${SITE_URL}/guides/california-ab-956-two-detached-adus: California AB 956, effective January 1, 2027 — two detached ADUs up to 800 sq ft on many single-family lots, ministerial approval, 4-ft setbacks, 30+ day rentals, JADU tradeoff, 750 sq ft impact-fee line.
 - ${SITE_URL}/guides/garage-conversion-vs-detached-adu: Garage conversion vs. detached ADU — cost drivers, slab/sewer/panel surprises, rental payback formula, quote checklist.
 - ${SITE_URL}/faq: ~30 answers on ADU costs, permits, financing, pre-approved plans, timelines, and process
