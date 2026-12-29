@@ -30,6 +30,8 @@ export function Footer() {
             links={[
               { href: "/#how-it-works", label: "How it works" },
               { href: "/tools/adu-cost-calculator", label: "Cost calculator" },
+              { href: "/financing", label: "ADU financing" },
+              { href: "/tools/adu-payment-calculator", label: "Payment calculator" },
               { href: "/about", label: "About us" },
               { href: "/faq", label: "FAQ" },
               { href: "/advertise", label: "Advertise with us" },

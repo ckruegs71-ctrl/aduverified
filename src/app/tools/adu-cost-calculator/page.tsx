@@ -230,7 +230,18 @@ export default function CostCalculatorPage() {
           <Link href="/faq" className="text-sage-600 underline-grow font-medium">
             ADU FAQ
           </Link>
-          .
+          . After you have a planning range, the{" "}
+          <Link href="/financing" className="text-sage-600 underline-grow font-medium">
+            financing hub
+          </Link>{" "}
+          and the{" "}
+          <Link
+            href="/tools/adu-payment-calculator"
+            className="text-sage-600 underline-grow font-medium"
+          >
+            payment calculator
+          </Link>{" "}
+          explain loan structure. They do not quote a rate.
         </p>
       </div>
 

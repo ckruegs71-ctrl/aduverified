@@ -95,6 +95,9 @@ export function SiteHeader() {
             <Link href="/guides" className="text-sm font-medium text-ink-soft hover:text-ink underline-grow">
               Guides
             </Link>
+            <Link href="/financing" className="text-sm font-medium text-ink-soft hover:text-ink underline-grow">
+              Financing
+            </Link>
             <Link href="/tools/adu-cost-calculator" className="text-sm font-medium text-ink-soft hover:text-ink underline-grow">
               Cost calculator
             </Link>
@@ -145,7 +148,9 @@ export function SiteHeader() {
           <div className="mx-auto max-w-7xl px-6 py-4 space-y-1">
             <MobileLink href="/#how-it-works" onNavigate={() => setMobileOpen(false)}>How it works</MobileLink>
             <MobileLink href="/guides" onNavigate={() => setMobileOpen(false)}>Guides</MobileLink>
+            <MobileLink href="/financing" onNavigate={() => setMobileOpen(false)}>Financing</MobileLink>
             <MobileLink href="/tools/adu-cost-calculator" onNavigate={() => setMobileOpen(false)}>Cost calculator</MobileLink>
+            <MobileLink href="/tools/adu-payment-calculator" onNavigate={() => setMobileOpen(false)}>Payment calculator</MobileLink>
             <MobileLink href="/faq" onNavigate={() => setMobileOpen(false)}>FAQ</MobileLink>
             <MobileLink href="/about" onNavigate={() => setMobileOpen(false)}>About</MobileLink>
             <MobileLink href="/advertise" onNavigate={() => setMobileOpen(false)}>Advertise</MobileLink>

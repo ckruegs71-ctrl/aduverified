@@ -10,6 +10,7 @@ import {
   InlineGuideCta,
   RelatedGuides,
 } from "@/components/GuideParts";
+import { FinancingNotice } from "@/components/FinancingNotice";
 import { GuideOptInCard } from "@/components/GuideOptInCard";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -155,6 +156,34 @@ export default function AduFinancingGuidePage() {
       ]}
       lastReviewed={GUIDES_REVIEWED}
     >
+      <FinancingNotice />
+      <p className="mb-10 text-sm leading-relaxed text-ink-soft">
+        This overview sits under the{" "}
+        <Link href="/financing" className="text-sage-600 underline-grow">
+          financing hub
+        </Link>
+        . Deeper pages cover{" "}
+        <Link href="/guides/home-equity-loan-vs-heloc" className="text-sage-600 underline-grow">
+          home equity loans versus HELOCs
+        </Link>
+        ,{" "}
+        <Link href="/guides/adu-after-completion-value" className="text-sage-600 underline-grow">
+          after-completion value
+        </Link>
+        ,{" "}
+        <Link href="/guides/adu-rental-income-qualifying" className="text-sage-600 underline-grow">
+          whether ADU rent can count toward qualifying
+        </Link>
+        , and{" "}
+        <Link href="/guides/adu-assistance-programs" className="text-sage-600 underline-grow">
+          state assistance programs
+        </Link>
+        . Model a payment with your own figures in the{" "}
+        <Link href="/tools/adu-payment-calculator" className="text-sage-600 underline-grow">
+          payment calculator
+        </Link>
+        .
+      </p>
       <GuideCallout id="quick-answer" kicker="Quick answer">
         <p>
           Pick the tool that matches the constraint you actually have. A{" "}

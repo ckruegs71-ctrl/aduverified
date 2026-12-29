@@ -58,7 +58,7 @@ export default function GuidesPage() {
           Straight answers before you <em>build or borrow.</em>
         </>
       }
-      intro="Three guides for the decisions that actually move an ADU budget: how to pay for it, what California changes in 2027, and whether to convert the garage or build new. Educational only — we don't invent interest rates, approvals, or reviews."
+      intro="Guides for the decisions that actually move an ADU budget: how to pay for it, what California changes in 2027, and whether to convert the garage or build new. Educational only — we don't invent interest rates, approvals, or reviews. The financing hub collects the payment guides and the payment calculator."
       crumbs={[{ label: "Guides", href: PAGE_PATH }]}
       lastReviewed={GUIDES_REVIEWED}
     >
@@ -70,7 +70,7 @@ export default function GuidesPage() {
             location="hub_card"
             guide={g.slug}
             className={`group flex h-full flex-col bg-paper-card p-7 transition-colors duration-300 hover:bg-paper-soft lg:p-8 ${
-              idx === GUIDES.length - 1 ? "md:col-span-2" : ""
+              GUIDES.length % 2 === 1 && idx === GUIDES.length - 1 ? "md:col-span-2" : ""
             }`}
           >
             <div className="flex items-start justify-between gap-4">
@@ -119,6 +119,18 @@ export default function GuidesPage() {
             Open the ADU cost calculator
             <span aria-hidden>→</span>
           </GuideCta>
+          <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+            After you have a planning cost, the{" "}
+            <Link href="/financing" className="text-sage-600 underline-grow">
+              financing hub
+            </Link>{" "}
+            and the{" "}
+            <Link href="/tools/adu-payment-calculator" className="text-sage-600 underline-grow">
+              payment calculator
+            </Link>{" "}
+            explain loan structure and let you model a payment from figures you
+            enter. They are education, not a loan offer.
+          </p>
         </div>
         <div>
           <p className="kicker">Get builder quotes</p>

@@ -18,6 +18,8 @@ export type GuideEntry = {
   category: string;
   readingMinutes: number;
   crumb: string;
+  /** Optional override when a guide was reviewed on a different date. */
+  lastReviewed?: string;
 };
 
 export const GUIDES: GuideEntry[] = [
@@ -62,6 +64,62 @@ export const GUIDES: GuideEntry[] = [
     readingMinutes: 11,
     crumb: "Conversion vs. detached",
   },
+  {
+    slug: "home-equity-loan-vs-heloc",
+    href: "/guides/home-equity-loan-vs-heloc",
+    title: "Home Equity Loan vs. HELOC for an ADU: How the Two Products Differ",
+    cardTitle: "Home equity loan vs. HELOC",
+    description:
+      "How a closed-end home equity loan differs from a HELOC when you are paying for an ADU: lump sum versus a line, fixed versus variable rate, and the risks CFPB describes. No rates or loan offers.",
+    summary:
+      "Lump-sum home equity loan versus a revolving HELOC — how each one is drawn, repaid, and exposed to rate and freeze risk, using CFPB descriptions.",
+    category: "Financing",
+    readingMinutes: 8,
+    crumb: "Equity loan vs. HELOC",
+    lastReviewed: "2026-12-29",
+  },
+  {
+    slug: "adu-after-completion-value",
+    href: "/guides/adu-after-completion-value",
+    title: "ADU After-Completion Value: How As-Completed Appraisals Work",
+    cardTitle: "After-completion value",
+    description:
+      "What an as-completed appraisal is, how Fannie Mae HomeStyle and Freddie Mac CHOICERenovation use after-completion value, and why cost is not the same as appraised value. Educational only.",
+    summary:
+      "As-is value versus as-completed value, how renovation mortgages size a loan, and why a builder’s bid is not the appraisal.",
+    category: "Financing",
+    readingMinutes: 9,
+    crumb: "After-completion value",
+    lastReviewed: "2026-12-29",
+  },
+  {
+    slug: "adu-rental-income-qualifying",
+    href: "/guides/adu-rental-income-qualifying",
+    title: "Can Future ADU Rent Count Toward Mortgage Qualifying?",
+    cardTitle: "ADU rent and qualifying",
+    description:
+      "When Fannie Mae, Freddie Mac, and FHA allow ADU rental income in qualifying, including existing-unit rules, cash-out limits, and the 30% income cap. Not a loan offer.",
+    summary:
+      "Agency and FHA rules for counting ADU rent — existing versus unfinished units, cash-out limits, documentation, and the 30% cap.",
+    category: "Financing",
+    readingMinutes: 10,
+    crumb: "Rent and qualifying",
+    lastReviewed: "2026-12-29",
+  },
+  {
+    slug: "adu-assistance-programs",
+    href: "/guides/adu-assistance-programs",
+    title: "ADU Assistance Programs in CA, OR, WA, CO, TX, and AZ",
+    cardTitle: "State ADU assistance programs",
+    description:
+      "What official sources currently say about ADU grants, finance programs, and tax relief in California, Oregon, Washington, Colorado, Texas, and Arizona. Status only as the agency states it.",
+    summary:
+      "State-by-state notes from housing agencies: which ADU assistance programs are described, and which pages show funding closed or no ADU-specific program.",
+    category: "Financing",
+    readingMinutes: 11,
+    crumb: "Assistance programs",
+    lastReviewed: "2026-12-29",
+  },
 ];
 
 export function guideBySlug(slug: string): GuideEntry {
@@ -72,18 +130,28 @@ export function guideBySlug(slug: string): GuideEntry {
   return guide;
 }
 
+export function guideReviewed(guide: GuideEntry): string {
+  return guide.lastReviewed ?? GUIDES_REVIEWED;
+}
+
 export function guideMetadata(guide: GuideEntry): Metadata {
+  const reviewed = guideReviewed(guide);
+  const preview = process.env.VERCEL_ENV === "preview";
+  const financingGuide = guide.category === "Financing" && guide.slug !== "adu-financing";
   return {
     title: guide.title,
     description: guide.description,
     alternates: { canonical: guide.href },
+    ...(financingGuide && preview
+      ? { robots: { index: false, follow: false } }
+      : {}),
     openGraph: {
       type: "article",
       title: guide.title,
       description: guide.description,
       url: `${SITE_URL}${guide.href}`,
-      publishedTime: GUIDES_REVIEWED,
-      modifiedTime: GUIDES_REVIEWED,
+      publishedTime: reviewed,
+      modifiedTime: reviewed,
       images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     },
     twitter: {
@@ -100,8 +168,8 @@ export function articleJsonLd(guide: GuideEntry) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: guide.title,
-    datePublished: GUIDES_REVIEWED,
-    dateModified: GUIDES_REVIEWED,
+    datePublished: guideReviewed(guide),
+    dateModified: guideReviewed(guide),
     author: { "@type": "Organization", name: "ADUVerified", url: SITE_URL },
     publisher: {
       "@type": "Organization",

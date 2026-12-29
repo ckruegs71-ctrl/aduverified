@@ -153,6 +153,14 @@ export function GuideBottomCta({
         <Link href="/guides" className="text-sage-600 underline-grow">
           guides hub
         </Link>
+        , the{" "}
+        <Link href="/financing" className="text-sage-600 underline-grow">
+          financing hub
+        </Link>
+        , and the{" "}
+        <Link href="/tools/adu-payment-calculator" className="text-sage-600 underline-grow">
+          payment calculator
+        </Link>
         .
       </p>
     </div>
