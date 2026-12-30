@@ -238,31 +238,38 @@ export const STATES: StateInfo[] = [
     name: "Arizona",
     slug: "arizona",
     shortLawSummary:
-      "Arizona is an emerging ADU market, with Phoenix and Tucson leading on permit pathways. Most builds happen as detached ADUs or casitas on larger suburban lots. Submit your project once and we will match you with up to three ADU builders who serve Arizona.",
-    officialLawUrl:
-      "https://www.phoenix.gov/administration/departments/pdd/residential-building/accessory-dwelling-units.html",
-    officialLawLabel: "City of Phoenix — Accessory Dwelling Units",
-    lastReviewed: "2026-12-21",
+      "Arizona HB 2720 requires cities with more than 75,000 residents to allow at least one attached and one detached ADU on lots that allow a single-family home. Counties have a similar duty. Local permits, HOA rules, and airport or tribal exclusions still apply. See the Arizona ADU laws page for sources.",
+    officialLawUrl: "https://www.azleg.gov/ars/9/00461-18.htm",
+    officialLawLabel: "Arizona Legislature — A.R.S. § 9-461.18",
+    lastReviewed: "2026-12-30",
     lawOverview: [
       {
         heading: "Are ADUs legal in Arizona?",
         body:
-          "Yes, with rules set locally. Arizona has no statewide ADU mandate, but Phoenix and Tucson have both moved to make ADUs (often called 'casitas' or 'guest houses' here) easier to permit, and the market is growing quickly. Larger suburban lots across the Valley make detached casitas a natural fit.",
+          "In covered cities and counties, yes. A.R.S. § 9-461.18 requires a municipality with more than 75,000 persons to allow at least one attached and one detached ADU where a single-family dwelling is allowed. A.R.S. § 11-810.01 sets a similar duty for counties. Smaller cities set their own rules.",
       },
       {
         heading: "Key rules that affect your build",
         body:
-          "Phoenix and Tucson each set their own size limits, setbacks, and whether the unit can be rented. Because adoption is newer and builder density is lower than on the coasts, the most important step is matching with a builder who has actually permitted casitas in your specific city.",
+          "Covered cities must allow an ADU of 75 percent of the home's gross floor area or 1,000 square feet, whichever is less, and may not require extra ADU parking or rear or side setbacks greater than five feet. Local codes, HOA covenants, and airport or tribal exclusions still matter. Confirm the rules with the city or county that covers the lot.",
       },
       {
-        heading: "Cost and timeline in Arizona",
+        heading: "Where to check Arizona ADU permits",
         body:
-          "A permitted detached casita in the Phoenix or Tucson metro generally runs $160K–$330K turnkey. Plan on 7–12 months. We'll match you with up to three Arizona ADU builders who know local casita permitting — free, no obligation.",
+          "Each city or county runs its own permit counter. Start with the official ADU page for Phoenix, Tucson, Mesa, or your own jurisdiction, then use the Phoenix cost guide or the cost calculator if you are pricing a project.",
       },
     ],
     preApprovedPrograms: [
-      { city: "Phoenix", programName: "Phoenix Casita Permitting" },
-      { city: "Tucson", programName: "Tucson ADU Permitting" },
+      {
+        city: "Tucson",
+        programName: "Tucson Casita Model Plan Library",
+        url: "https://casitas-in-tucson-cotgis.hub.arcgis.com/",
+      },
+      {
+        city: "Glendale",
+        programName: "Glendale Permit-Ready ADU Plans",
+        url: "https://www.glendaleaz.gov/Business/Planning-Zoning/Glendale-Permit-Ready-Plans",
+      },
     ],
     distributionMode: "compete",
     competeBuilderCount: 3,
