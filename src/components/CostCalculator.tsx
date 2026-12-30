@@ -169,6 +169,18 @@ export function CostCalculator() {
               </option>
             ))}
           </select>
+          {stateCode === "AZ" ? (
+            <p className="mt-3 text-sm text-ink-soft leading-relaxed">
+              Arizona? See{" "}
+              <Link
+                href="/phoenix/adu-cost"
+                className="text-sage-600 underline-grow font-medium"
+              >
+                Phoenix ADU costs
+              </Link>
+              .
+            </p>
+          ) : null}
         </Field>
 
         {/* 2. Build type */}

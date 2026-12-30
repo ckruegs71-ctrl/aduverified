@@ -6,8 +6,10 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 // site's purpose and key URLs, improving the odds we're cited accurately in
 // AI answers (AIO/GEO).
 export function GET() {
-  const stateLines = STATES.map(
-    (s) => `- ${SITE_URL}/${s.slug}: ADU laws, costs, pre-approved plans, and ADU builders in ${s.name}`,
+  const stateLines = STATES.map((s) =>
+    s.slug === "arizona"
+      ? `- ${SITE_URL}/arizona: Arizona ADU laws, permits, and requirements (2026), including HB 2720 and official city planning pages`
+      : `- ${SITE_URL}/${s.slug}: ADU laws, costs, pre-approved plans, and ADU builders in ${s.name}`,
   ).join("\n");
 
   const body = `# ADUVerified

@@ -120,6 +120,21 @@ export default function CostCalculatorPage() {
       {/* The interactive calculator */}
       <CostCalculator />
 
+      <p className="mt-6 text-sm text-ink-soft leading-relaxed max-w-prose">
+        Arizona? See{" "}
+        <Link
+          href="/phoenix/adu-cost"
+          className="text-sage-600 underline-grow font-medium"
+        >
+          Phoenix ADU costs
+        </Link>{" "}
+        for casita planning ranges, or read{" "}
+        <Link href="/arizona" className="text-sage-600 underline-grow font-medium">
+          Arizona ADU laws, permits, and requirements
+        </Link>
+        .
+      </p>
+
       {/* Methodology */}
       <section className="mt-14">
         <h2 className="display-sm text-2xl text-ink mb-4">How the estimate works</h2>

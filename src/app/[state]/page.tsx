@@ -9,8 +9,11 @@ import { STATES, getStateBySlug } from "@/lib/states";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aduverified.com";
 
 // Pre-render one page per covered state; unknown slugs 404.
+// Arizona uses the dedicated /arizona answer page.
 export function generateStaticParams() {
-  return STATES.map((s) => ({ state: s.slug }));
+  return STATES.filter((s) => s.slug !== "arizona").map((s) => ({
+    state: s.slug,
+  }));
 }
 
 export const dynamicParams = false;
